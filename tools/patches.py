@@ -68,6 +68,9 @@ def validar_cil(a, b, campos):
 
 
 def preparar(dados, plano):
+    if isinstance(plano, dict) and plano.get("versao") == 13:
+        from .a0511 import preparar as preparar_0511
+        return preparar_0511(dados, plano)
     if isinstance(plano, dict) and plano.get("versao") == 12:
         from .a0510 import preparar as preparar_0510
         return preparar_0510(dados, plano)
