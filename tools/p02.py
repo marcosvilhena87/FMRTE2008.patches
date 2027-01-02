@@ -2,11 +2,11 @@
 import struct
 from collections import Counter
 from . import m05,m01,h01
-from .h02 import H,num,guarda,ERRO
+from .h02 import H,num,guarda
 from .h01 import ld,st,ler
 from .verificar import SHA,analisar,contar,exigir,resumo
 
-FINAL='8ebb1fb8d2f85b7d924124ee0a677f422e2ba8c2455b09880a847086596c5194'
+FINAL='f100f6ea03498d85bf4a975fa4fe0716d1d541d89ba0f2bf603f50dfa3fbda2c'
 PLANO=dict(versao=21,id='PT-P02-lab',build=52395,original=SHA,resultado=FINAL)
 SLOTS=(44,48,52,80)
 
@@ -25,15 +25,17 @@ def bases():
     b=campo(729)+st(16)
     b+=guarda(ld(16)+num(65828),0x2f)+guarda(ld(16)+num(0x7ffffc00),0x31)
     b+=guarda(ld(16)+H('195f'),0x2c)
+    def tag(i,v):
+        return ler(ld(i))+H('25')+st(21 if i==16 else 22)+num(v)
     comum=ld(16)+num(236)+H('58')+st(18)
-    comum+=guarda(ler(ld(16))+num(0x15ab414),0x2e)+guarda(ler(ld(18))+num(0x15ab12c),0x2e)
+    comum+=guarda(tag(16,0x15ab414),0x2e)+guarda(tag(18,0x15ab12c),0x2e)
     hibrido=guarda(tipo+H('17'),0x2e)+ld(16)+st(18)+ld(18)+num(292)+H('59')+st(16)
-    hibrido+=guarda(ler(ld(18))+num(0x15e9cdc),0x2e)+guarda(ler(ld(16))+num(0x15ea0d4),0x2e)
+    hibrido+=guarda(tag(18,0x15e9cdc),0x2e)+guarda(tag(16,0x15ea0d4),0x2e)
     b+=cond(tipo,0x3a,comum+H('38')+struct.pack('<i',len(hibrido)))+hibrido
     b+=ler(ld(16),48)+st(0)
     b+=guarda(ld(0)+num(65536),0x2f)+guarda(ld(0)+num(0x7fffffcf),0x31)+guarda(ld(0)+H('195f'),0x2c)
-    b+=guarda(ld(0)+ld(16)+H('59')+num(47)+H('58')+num(547),0x34)
-    b+=guarda(ler(ld(18),48)+ld(0)+H('59')+num(48),0x34)
+    b+=guarda(ld(0)+ld(16)+H('59')+H('1f2f58')+num(547),0x34)
+    b+=guarda(ler(ld(18),48)+ld(0)+H('591f30'),0x34)
     b+=guarda(ler(ld(0),36)+num(0x15e98fc),0x2e)
     return b
 
@@ -51,7 +53,7 @@ def identidade():
     b+=guarda(ld(3),0x2d)+ld(4)+ld(6)+H('33012a')
     for i in (4,6):
         checks=guarda(ld(i)+num(65536),0x2f)+guarda(ld(i)+H('195f'),0x2c)
-        checks+=guarda(ld(i)+ld(0)+H('59')+num(48),0x34)+guarda(ler(ld(i))+ld(9),0x2e)
+        checks+=guarda(ld(i)+ld(0)+H('591f30'),0x34)+guarda(ler(ld(i))+ld(9),0x2e)
         b+=cond(ld(i),0x39,checks)
     b+=guarda(ler(ld(18),20)+campo(734),0x2e)+guarda(ler(ld(3))+ld(6),0x2e)
     b+=guarda(ld(3)+ld(4)+H('285b0200061a'),0x2e)
@@ -64,6 +66,8 @@ def codigo(old):
         regular+=guarda(H('7e')+struct.pack('<I',0x04000000+f)+num(n),0x2e)
     regular+=old[0x62:0xec]+old[0x104:]
     b=bases()+h01.validar()+guarda(ler(ld(16),48)+ld(0),0x2e)
+    b+=guarda(ler(ld(16))+ld(21),0x2e)+guarda(ler(ld(18))+ld(22),0x2e)
+    b+=guarda(ler(ld(18),48)+ld(0)+H('591f30'),0x34)
     b+=cond(campo(737),0x3a,identidade())+regular
     contar(b,Counter())
     return b

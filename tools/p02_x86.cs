@@ -74,6 +74,24 @@ public static partial class H02Test {
                         var before=Snapshot();Invoke(a,749,true);Same(before);
                     }
                 }
+                object full=Person21(1);
+                F(737).SetValue(full,Blank21(F(737).FieldType));
+                var initial=Snapshot();
+                Invoke(full,749,true);Same(initial);
+                // Se o gravador for chamado na repetição, a réplica lança.
+                byte[] trap=(byte[])pilot.Clone();
+                int pos=0x3f49c+12;
+                Check(trap[pos]==0x73,"603");
+                trap[pos]=0x14;trap[pos+1]=0x7a;
+                Init21(trap,self);
+                object unchanged=Person21(1);
+                Edit21(unchanged,1,s+64,s+64);
+                // Retorno integral sem efeito deve falhar na releitura.
+                trap[pos]=0x1a;trap[pos+1]=0x2a;
+                Init21(trap,self);
+                object fake=Person21(0);Set(fake,725,s+256);
+                initial=Snapshot();Invoke(fake,749,true);Same(initial);
+                Console.WriteLine("P02_GUARDS full_hybrid=blocked noop=1 fake=1");
                 Console.WriteLine("P02_EDIT fields=8 repeat=8 undo=8 rejected=22");
                 // Isolar leitura de identidade e quatro envios de 1233.
                 byte[] copy=(byte[])pilot.Clone();
