@@ -33,15 +33,41 @@ def trecho(b, inicio, fim, atual, locais, banco):
     while pc < fim:
         op = b[pc]
         pc += 1
-        if op in (0x7b, 0x7d, 0x6f, 0x73):
+        if op in (0x28, 0x7b, 0x7d, 0x6f, 0x73):
             token = int.from_bytes(b[pc:pc+4], "little")
             pc += 4
-            if token >> 24 != (4 if op in (0x7b, 0x7d) else 6):
+            if op != 0x28 and token >> 24 != (4 if op in (0x28, 0x7b, 0x7d) else 6):
                 raise AssertionError("Token inválido")
             rid = token & 0xffffff
         if op == 0:
             continue
-        if op == 2:
+        if op == 0x12:
+            pilha.append(locais[b[pc]])
+            pc += 1
+        elif op == 0x28 and rid == 254 and token >> 24 == 10:
+            pass  # par representado pela chave
+        elif op == 0x28 and rid == 780:
+            pilha.append(banco['indices'][pilha.pop()])
+        elif op == 0x16:
+            pilha.append(0)
+        elif op == 0x0b:
+            locais[1] = pilha.pop()
+        elif op in (0x2b,0x2e,0x32,0x33):
+            delta = int.from_bytes(b[pc:pc+1], 'little', signed=True)
+            pc += 1
+            if op == 0x2b:
+                pc += delta
+            else:
+                y,x = pilha.pop(),pilha.pop()
+                if {0x2e:x==y, 0x32:x<y, 0x33:x!=y}[op]:
+                    pc += delta
+        elif op == 0x7a:
+            if pilha != [None]:
+                raise AssertionError('Pilha de erro')
+            raise ValueError('Veto CIL')
+        elif op == 0x6f and rid == 723:
+            pilha.append(pilha.pop()[734])
+        elif op == 2:
             pilha.append(atual)
         elif op == 0x14:
             pilha.append(None)
@@ -64,7 +90,7 @@ def trecho(b, inicio, fim, atual, locais, banco):
         elif op == 0x2c:
             salto = int.from_bytes(b[pc:pc+1], "little", signed=True)
             pc += 1
-            if pilha.pop() is None:
+            if pilha.pop() in (None, 0):
                 pc += salto
         elif op == 0x6f and rid == 357:
             chamadas.append(pilha.pop())
