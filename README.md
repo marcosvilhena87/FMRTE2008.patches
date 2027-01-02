@@ -140,3 +140,7 @@ A [auditoria de abertura e fechamento](docs/fase03-1.md) cobre os [21 consumidor
 ### Fase 03.2 · PT-M02 experimental
 
 O [piloto de leitura](docs/fase03-2.md) incorpora M01, valida o retorno e a quantidade de bytes e protege o fechamento nos [16 leitores](matriz/m02.csv). Os cinco gravadores e a interface continuam pendentes. Uso exclusivo em laboratório.
+
+### Fase 03.3 · PT-M03 experimental
+
+O [piloto integrado](docs/fase03-3.md) incorpora M01 e M02 e verifica a contagem e o retorno nativo nos [cinco gravadores](matriz/m03.csv). O fechamento cobre os 21 consumidores. A reversão restaura o executável. Uma gravação parcial pode ter alterado dados antes da exceção. Uso exclusivo em laboratório.
