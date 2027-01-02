@@ -36,6 +36,7 @@ try {
     $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a056_x86.cs'))
     $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a057_x86.cs'))
     $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a058_x86.cs'))
+    $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a059_x86.cs'))
     Add-Type -TypeDefinition $code -ReferencedAssemblies System.Windows.Forms,System.Drawing,System
     [Auditoria052]::Run($bytes,$false)
     $lab7 = Join-Path $dir 'v7.lab'
@@ -77,6 +78,10 @@ try {
     python -m tools.patches aplicar $Original patches/PT-A06-peso-lab.json $lab10
     if ($LASTEXITCODE) {throw 'Replica 058'}
     [Auditoria052]::Run058([IO.File]::ReadAllBytes($lab10))
+    $lab11 = Join-Path $dir 'v11.lab'
+    python -m tools.patches aplicar $Original patches/PT-A06-lote-lab.json $lab11
+    if ($LASTEXITCODE) {throw 'Replica 059'}
+    [Auditoria052]::Run059([IO.File]::ReadAllBytes($lab11))
 } finally {
     Pop-Location
     Remove-Item -LiteralPath $dir -Recurse -Force
