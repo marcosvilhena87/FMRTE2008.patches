@@ -81,3 +81,7 @@ A05 passou da investigação inicial ao [piloto offline](fase02.md). A classific
 ### Fase 02.4 · A05 e M03
 
 O [ensaio contratual](fase02-4.md) cobre os RIDs 1085, 749, 357 e 364 em réplica. Tratar como pendência independente a perda do retorno em 602–605. A conclusão do manipulador não garante a transferência dos bytes.
+
+### Fase 02.5 · Ordem de intervenção
+
+A [auditoria](fase02-5.md) recomenda validar o lote inteiro em A03 antes da primeira gravação, separar autorização e valor em A06/M05, tratar retornos curtos em M03 e verificar estabilidade em A04. A checagem dos arquivos 52395 foi concluída. A [matriz](../matriz/controle52395.csv) registra as condições ainda pendentes.

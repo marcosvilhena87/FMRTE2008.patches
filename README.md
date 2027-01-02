@@ -56,3 +56,7 @@ A [análise do original e das sete receitas](docs/fase01.md) detalha os limites 
 ### Fase 02.4 · Preservação contratual no CLR x86
 
 [Resultados e controles positivos](docs/fase02-4.md). O ensaio conserva o despacho contratual e substitui as escritas externas por contadores privados. O piloto PT-A05.3 não foi alterado. O uso em partidas continua pendente.
+
+### Fase 02.5 · Auditoria de gravação e preparação da 52395
+
+[Relatório](docs/fase02-5.md) · [Matriz de controle](matriz/controle52395.csv). A réplica com savePlayer integral demonstrou reenvio mesmo com as 15 exclusões. A verificação dos arquivos passou. A gravação em partida permanece bloqueada.
