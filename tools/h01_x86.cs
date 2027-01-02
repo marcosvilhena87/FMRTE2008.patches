@@ -138,7 +138,7 @@ public static partial class H02Test {
                 W(last+1024+20,128);
                 try{run();throw new Exception("accepted invalid batch");}
                 catch(TargetInvocationException e){if(!(e.InnerException is InvalidOperationException))throw;}
-                W(last+1024+20,0);
+                W(last+1024+20,BitConverter.ToInt32(refs[2],1024+20));
                 for(int i=0;i<3;i++){buf=IntPtr.Add(mem,2048*(i+1));Same(refs[i]);}
                 run();run();
                 for(int i=0;i<3;i++){
