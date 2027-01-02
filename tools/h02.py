@@ -5,7 +5,7 @@ from . import a05_integrado,m01
 from .verificar import SHA,analisar,contar,exigir,resumo
 
 H=bytes.fromhex
-FINAL='76bd82a6ab1b1b23584cb4a683059a44bbf242c854b585c37348f6d58f7a3b99'
+FINAL='9257ba11bf1718ed0682835be1f754ee3c47c6e2e13a2f5200ec9f78af1b18f6'
 PLANO=dict(versao=18,id='PT-H02-lab',build=52395,original=SHA,resultado=FINAL)
 PERFIS=((236,0x015ab414,0x015ab12c),(292,0x015ea0d4,0x015e9cdc))
 MARCAS=((12,0x015e9848),(24,0x015e9884),(36,0x015e98fc))
@@ -33,7 +33,11 @@ def validar(r):
             return base+(num(n)+H('58') if n else b'')+ler
         tags=guarda(read(entrada)+num(person if t else player),0x2e)
         tags+=guarda(read(o if t else p)+num(player if t else person),0x2e)
-        b=tags+read(o,48)+H('0a')
+        offsets=((868,32),(869,20),(1275,48) if t else (749,284)) if r==747 else (
+            (748,280),(749,284),(750,288),(753,316))
+        b=b''.join(guarda(b'\x7e'+struct.pack('<I',0x04000000+f)+num(v),0x2e)
+                   for f,v in offsets)
+        b+=tags+read(o,48)+H('0a')
         b+=guarda(H('06')+num(65536),0x2f)+guarda(H('06195f'),0x2c)
         b+=guarda(H('06')+num(0x7fffffcf),0x31)
         # B não pode sobrepor a ficha nem conter o ponteiro de sobrenome.

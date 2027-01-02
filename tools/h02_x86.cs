@@ -44,6 +44,8 @@ public static class H02Test {
         F(667).SetValue(null,self);
         Set(null,865,48);Set(null,868,32);Set(null,869,20);
         Set(null,866,0x015e9894);Set(null,867,0x015e9858);
+        Set(null,745,1);Set(null,747,256);Set(null,1275,48);
+        Set(null,1279,20);Set(null,1274,44);Set(null,1276,52);Set(null,1273,80);
         Set(null,748,280);Set(null,749,284);Set(null,750,288);Set(null,753,316);
     }
     static void Invoke(object a,int r,bool deny){
@@ -94,13 +96,14 @@ public static class H02Test {
                     Same(expected);
                 }
                 Console.WriteLine("H02_GUARDS rejected=52 common=protected hybrid=blocked");
-                // Encerrar após o trecho clínico sem carregar as demais entidades.
+                // Isolar clínica e identidade, sem entidades aninhadas ou leitura de texto.
                 byte[] fixture=(byte[])pilot.Clone();
                 int start=0x9ec00+12;
                 int len=BitConverter.ToInt32(fixture,start-8);
                 int stop=start+len-(672-0x62);
                 Check(fixture[stop]==2 && fixture[stop+1]==3,"boundary");
-                Array.Clear(fixture,stop,start+len-stop-1);
+                Array.Clear(fixture,stop,0x1ad-0x62);
+                Array.Clear(fixture,stop+0x25a-0x62,672-0x25a-1);
                 Load(fixture,self);
                 for(int t=0;t<2;t++){
                     a=Seed(t);
@@ -108,9 +111,12 @@ public static class H02Test {
                     var before=Snapshot();
                     Invoke(a,747,false);
                     Check((int)F(729).GetValue(a)==address,"identity");
+                    Check((int)F(726).GetValue(a)==s,"surname");
+                    Set(null,868,33);Invoke(a,747,true);Set(null,868,32);
+                    Set(null,748,284);Invoke(a,749,true);Set(null,748,280);
                     Same(before);
                 }
-                Console.WriteLine("H02_LOAD prefixes=2");
+                Console.WriteLine("H02_LOAD surname=2 offsets_rejected=4");
             }finally{Marshal.FreeHGlobal(buf);}
         }
     }

@@ -1,0 +1,3 @@
+perfil,tipo,entrada,PLAYER,PERSON,tag_PLAYER,tag_PERSON,slot_clinico,slot_sobrenome,carga_747,envio_749
+jogador,0,O,O,O+236,015AB414,015AB12C,O+48,O+284,validar B,sem clínica e sem sobrenome
+jogador-técnico,1,P,P-292,P,015EA0D4,015E9CDC,O+48,O+340,validar B,veto até P02
