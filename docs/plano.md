@@ -97,3 +97,7 @@ A [auditoria](fase02-7.md) recuperou o diagnóstico e manteve o bloco de opçõe
 ### Fase 02.8 · A06, M03 e M05
 
 A [réplica de peso](fase02-8.md) valida um campo de dois bytes. As próximas verificações abrangem isolamento dos demais chamadores de 749, perfil híbrido, falhas de leitura e extensão da autorização por campo. A partida permanece bloqueada.
+
+### Fase 02.9 · Isolamento e leitura
+
+A [auditoria da v10](fase02-9.md) identifica o impacto global de alterar 749. A v11 separa a política no hospedeiro. Permanecem pendentes a identificação automática do tipo, as leituras reais verificadas, a integração da seleção com a interface e a validação dos cinco fluxos externos.

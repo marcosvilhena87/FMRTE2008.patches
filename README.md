@@ -72,3 +72,7 @@ A [revisão do PT-A05.4](docs/fase02-7.md) reduziu a diferença para 510 bytes n
 ### Fase 02.8 · Escrita seletiva em réplica
 
 O [ensaio PT-A06-peso-lab](docs/fase02-8.md) restringe 749 ao peso em um banco sintético. Valida exclusão, conflito e retorno de escrita. A v10 é exclusiva do laboratório e não substitui a v9.
+
+### Fase 02.9 · Auditoria dos seis chamadores
+
+A [v11 de laboratório](docs/fase02-9.md) mantém o RID 749 original e separa a seleção da clonagem. O hospedeiro testa dois perfis injetados, as 15 exclusões e falhas de leitura. A build 52395 permanece bloqueada para gravação.
