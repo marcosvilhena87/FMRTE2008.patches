@@ -32,3 +32,7 @@ O aplicador, o verificador, o manifesto, os testes e os dados de referência vie
 ## Planejamento
 
 O [plano de correções](docs/plano.md) define a ordem dos ensaios e os critérios de reversão. A [matriz dos 82 achados](matriz/plano.csv) registra uma decisão e um teste por item. Somente PT-P07 integra esta versão.
+
+### Fase 01 · Oito achados P0
+
+A [análise do original e das sete receitas](docs/fase01.md) detalha os limites das correções propostas. A [matriz CIL](matriz/p0.csv) permite repetir a conferência local com `py -3 -m tools.auditar_p0 $env:FMRTE_EXE`. Nenhum P0 foi liberado para uso em partida.

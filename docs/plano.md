@@ -16,7 +16,9 @@ Dos 82 itens, 23 são divergências, 46 riscos e 13 limitações. A fila herdada
 | Sistêmico | 20 | Exigir proposta separada se não houver correção local que preserve os consumidores. |
 | Adiar | 12 | Reabrir com uso demonstrado, requisito explícito ou prejuízo reproduzível. |
 
-## Fase 1 · Investigar os oito P0 antes de ampliar a escrita
+## Fase 1 · Oito P0
+
+[Resultados e decisões por achado](fase01.md). A auditoria estática foi concluída. Os ensaios de falha e de partida abaixo permanecem como critérios de aceitação.
 
 | Achados | Ensaio prioritário e limite |
 |---|---|
