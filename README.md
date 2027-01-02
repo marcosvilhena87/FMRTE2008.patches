@@ -152,3 +152,7 @@ O [PT-M03-A05-lab v17](docs/fase03-4.md) acrescenta ao M03 somente o clique do R
 ### Fase 03.5 · H02 na build 52395
 
 O [piloto v18](docs/fase03-5.md) distingue PLAYER de PERSON antes do acesso clínico. O salvamento híbrido permanece bloqueado e o jogador comum não envia contagens clínicas nem a referência de sobrenome por 749. Os comparandos de H01 continuam pendentes. Uso exclusivo em laboratório.
+
+### Fase 03.6 · H01 na build 52395
+
+O [piloto v19](docs/fase03-6.md) reconhece as coleções de lesões e suspensões após validar PLAYER e PERSON. Preserva o bloqueio de envios clínicos e do salvamento híbrido. A alteração das caixas na interface não trata a condição. Uso exclusivo em laboratório.
