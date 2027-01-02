@@ -52,3 +52,5 @@ python -m unittest discover -s tests -v
 ```
 
 Exigir três registros JIT_OK na ordem original, piloto, restaurado. A publicação do fluxo não comprova execução. Mesmo com JIT aprovado, ainda é necessário executar o evento em réplica CLR x86 isolada, registrar as chamadas reais de 357 e 364 e testar falhas de leitura e escrita antes de considerar uma partida descartável na 52395.
+
+Na [Fase 02.2](fase02-2.md) o verificador x86 passou a usar a receita v6 e uma réplica privada. Para reproduzir especificamente a v5, consultar a revisão 8146eb0.

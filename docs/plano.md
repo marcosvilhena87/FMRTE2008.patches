@@ -69,3 +69,7 @@ Cada linha representa uma proposta independente. Ensaios de interface podem avan
 ## Atualização da Fase 02
 
 A05 passou da investigação inicial ao [piloto offline](fase02.md). A classificação de origem permanece histórica. A liberação depende de teste CLR x86 e da preservação em partida. Manter A03, A04, A06 e M05 em avaliação independente.
+
+### Fase 02.2 · A03 e A05
+
+[Guardas de autoclonagem e controle externo do lote](fase02-2.md). A03 tem cobertura parcial em 1085. A05 continua experimental. A estabilidade integral da origem e a confirmação de gravações no editor permanecem abertas.

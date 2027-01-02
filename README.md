@@ -44,3 +44,7 @@ A [análise do original e das sete receitas](docs/fase01.md) detalha os limites 
 ### Fase 02.1 · Auditoria do piloto
 
 [Resultados, limites e reprodução no CLR x86](docs/fase02-1.md). O ensaio de releitura mostra que dois destinos podem receber valores diferentes. A seleção da própria origem continua possível no trecho testado. Não usar em partida.
+
+### Fase 02.2 · PT-A05.2 e A03
+
+[Resultado, limites e reprodução no Windows](docs/fase02-2.md). A receita v6 acrescenta vetos de autoclonagem. O controle de lote é externo ao editor. A validação CLR x86 permanece pendente. Não usar o piloto em partida.
