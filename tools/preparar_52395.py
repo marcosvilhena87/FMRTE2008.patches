@@ -13,9 +13,12 @@ PLANO = Path(__file__).resolve().parents[1]/"patches/PT-A05.3-lab.json"
 
 
 def conferir(editor, jogo, versao=7):
-    exigir(versao in (7,8),"Versão não suportada")
+    exigir(versao in (7,8,9),"Versão não suportada")
     plano = PLANO if versao==7 else PLANO.with_name("PT-A05.4-lab.json")
     esperado = PILOTO if versao==7 else "254a743d7d50a6237abec1b858af07a366e3d9f7145aa4f1d7d3df1af171cd67"
+    if versao==9:
+        plano = PLANO.with_name("PT-A05.5-lab.json")
+        esperado = "5523ab354c1cb0d9f81f508d6a0509ed26999e82055203a6d984ab976677c995"
     exigir(resumo(jogo.read_bytes())==FM, "Imagem FM 52395 divergente")
     original = editor.read_bytes()
     exigir(resumo(original)==SHA, "Editor divergente")
@@ -36,7 +39,7 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("editor",type=Path)
     p.add_argument("jogo",type=Path)
-    p.add_argument("--versao",type=int,choices=(7,8),default=7)
+    p.add_argument("--versao",type=int,choices=(7,8,9),default=7)
     args = p.parse_args()
     try:
         print(json.dumps(conferir(args.editor,args.jogo,args.versao),indent=2))

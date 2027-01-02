@@ -8,11 +8,11 @@ public static partial class Auditoria052 {
         return new int[]{0,0,1,2}[i-109];
     }
     public static void Run057(byte[] pilot,byte[] lab,byte[] values) {
-        SelectImage(pilot,"0350f5dce21d596a78ecc6c2f7a2c418bfb101f6d53cb21eab2bd05e676b8d98");
+        SelectImage(pilot,"5523ab354c1cb0d9f81f508d6a0509ed26999e82055203a6d984ab976677c995");
         Console.WriteLine("JIT_OK RID1085 v9");
-        SelectImage(lab,"3207a01f49448c9418dc823010f861243492e361c72898946ac59ccf1832dac4");
+        SelectImage(lab,"b5ebf1e24daeb0eb7c1b6c52c8badf8bafcc1cfa931462d1a465d5f231a1771a");
         Cases56();
-        SelectImage(values,"dd5ec56c6ceae21b59a742ac162a3c0f558b3077efcf7d014bf4c51194a881db");
+        SelectImage(values,"13ec28f9e10bd22301e26f03c1eb4f071d354ec7cf4a30281a3b3ab46dae80bf");
         mod.ResolveMethod(0x060002ef).Invoke(null,new object[]{64});
         Put(null,764,100);Put(null,868,32);Put(null,869,20);
         MethodBase click=mod.ResolveMethod(0x0600043d);

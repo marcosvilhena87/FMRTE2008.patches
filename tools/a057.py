@@ -3,7 +3,7 @@ import struct
 from collections import Counter
 from .verificar import SHA, analisar, contar, exigir, resumo
 
-FINAL = "0350f5dce21d596a78ecc6c2f7a2c418bfb101f6d53cb21eab2bd05e676b8d98"
+FINAL = "5523ab354c1cb0d9f81f508d6a0509ed26999e82055203a6d984ab976677c995"
 PLANO = dict(versao=9, id="PT-A05.5-lab", original=SHA, resultado=FINAL)
 
 
@@ -27,7 +27,7 @@ def codigo(old):
     ptr = "6fd1020006 "
     ident = "6fd3020006 "
     # V11[0] é a origem privada. V11[1..N] são os destinos.
-    il(lista+"6f3e00000a 17 58 8d03000001 130b 110b 8e 69 17")
+    il(lista+"6f3e00000a 17 58 8d03000001 25 130b 8e 17")
     salto(0x2e,"veto")
     il("16 0b")
     marca("ler")
@@ -37,12 +37,18 @@ def codigo(old):
     salto(0x2b,"validar")
     marca("chave")
     il(lista+"07 17 59 6f2d01000a 790400001b 28fe00000a")
+    # Vetar a chave da origem mesmo se a tabela mudar entre resoluções.
+    il("25 02 7b2b040004")
+    salto(0x33,"validar")
+    marca("descartar")
+    il("26")
+    salto(0x2b,"veto")
     marca("validar")
-    il("25 1304 28ee020006")
-    salto(0x34,"veto")
-    il("1104 280c030006 25 1304")
-    salto(0x2c,"veto")
-    il("1104 73e8020006 25 0c "+ident)
+    il("25 28ee020006")
+    salto(0x34,"descartar")
+    il("280c030006 25")
+    salto(0x2c,"descartar")
+    il("73e8020006 25 0c "+ident)
     salto(0x2c,"veto")
     il("07")
     salto(0x2d,"comecar")
@@ -65,13 +71,12 @@ def codigo(old):
     il("1104 17 58 25 1304 07")
     salto(0x32,"comparar")
     marca("guardar")
-    il("110b 07 08 a2 07 17 58 25 0b 110b 8e 69")
+    il("110b 07 08 a2 07 17 58 25 0b 110b 8e")
     salto(0x3f,"ler",4)
     il("09 14 7de3020004 09 14 7de4020004 17 0b")
     salto(0x38,"destino",4)
     marca("relacoes")
     b.extend(old[0xf0:0xfc])
-    il("00")
     marca("opcoes")
     il("16 1304")
     marca("opcao")
@@ -105,6 +110,8 @@ def codigo(old):
     for pos,(nome,n) in desvios.items():
         b[pos:pos+n]=(nomes[nome]-pos-n).to_bytes(n,'little',signed=True)
     return bytes(b),nomes
+
+
 def montar(dados):
     c = {}
     analisar(dados,corpos=c)
