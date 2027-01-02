@@ -1,0 +1,145 @@
+build,tipo,imagem,caso,jogador_id,save,antes,apos_1,apos_2,reabertura,controle,vizinhos,evidencia,estado
+44497,jogador,original,sem_edicao,,,,,,,,,,pendente
+44497,jogador,original,MAE,,,,,,,,,,pendente
+44497,jogador,original,MAC,,,,,,,,,,pendente
+44497,jogador,original,MAD,,,,,,,,,,pendente
+44497,jogador,original,M05,,,,,,,,,,pendente
+44497,jogador,original,A06,,,,,,,,,,pendente
+44497,jogador,corrigido,sem_edicao,,,,,,,,,,pendente
+44497,jogador,corrigido,MAE,,,,,,,,,,pendente
+44497,jogador,corrigido,MAC,,,,,,,,,,pendente
+44497,jogador,corrigido,MAD,,,,,,,,,,pendente
+44497,jogador,corrigido,M05,,,,,,,,,,pendente
+44497,jogador,corrigido,A06,,,,,,,,,,pendente
+44497,jogador,restaurado,sem_edicao,,,,,,,,,,pendente
+44497,jogador,restaurado,MAE,,,,,,,,,,pendente
+44497,jogador,restaurado,MAC,,,,,,,,,,pendente
+44497,jogador,restaurado,MAD,,,,,,,,,,pendente
+44497,jogador,restaurado,M05,,,,,,,,,,pendente
+44497,jogador,restaurado,A06,,,,,,,,,,pendente
+44497,híbrido,original,sem_edicao,,,,,,,,,,pendente
+44497,híbrido,original,MAE,,,,,,,,,,pendente
+44497,híbrido,original,MAC,,,,,,,,,,pendente
+44497,híbrido,original,MAD,,,,,,,,,,pendente
+44497,híbrido,original,M05,,,,,,,,,,pendente
+44497,híbrido,original,A06,,,,,,,,,,pendente
+44497,híbrido,corrigido,sem_edicao,,,,,,,,,,pendente
+44497,híbrido,corrigido,MAE,,,,,,,,,,pendente
+44497,híbrido,corrigido,MAC,,,,,,,,,,pendente
+44497,híbrido,corrigido,MAD,,,,,,,,,,pendente
+44497,híbrido,corrigido,M05,,,,,,,,,,pendente
+44497,híbrido,corrigido,A06,,,,,,,,,,pendente
+44497,híbrido,restaurado,sem_edicao,,,,,,,,,,pendente
+44497,híbrido,restaurado,MAE,,,,,,,,,,pendente
+44497,híbrido,restaurado,MAC,,,,,,,,,,pendente
+44497,híbrido,restaurado,MAD,,,,,,,,,,pendente
+44497,híbrido,restaurado,M05,,,,,,,,,,pendente
+44497,híbrido,restaurado,A06,,,,,,,,,,pendente
+48774,jogador,original,sem_edicao,,,,,,,,,,pendente
+48774,jogador,original,MAE,,,,,,,,,,pendente
+48774,jogador,original,MAC,,,,,,,,,,pendente
+48774,jogador,original,MAD,,,,,,,,,,pendente
+48774,jogador,original,M05,,,,,,,,,,pendente
+48774,jogador,original,A06,,,,,,,,,,pendente
+48774,jogador,corrigido,sem_edicao,,,,,,,,,,pendente
+48774,jogador,corrigido,MAE,,,,,,,,,,pendente
+48774,jogador,corrigido,MAC,,,,,,,,,,pendente
+48774,jogador,corrigido,MAD,,,,,,,,,,pendente
+48774,jogador,corrigido,M05,,,,,,,,,,pendente
+48774,jogador,corrigido,A06,,,,,,,,,,pendente
+48774,jogador,restaurado,sem_edicao,,,,,,,,,,pendente
+48774,jogador,restaurado,MAE,,,,,,,,,,pendente
+48774,jogador,restaurado,MAC,,,,,,,,,,pendente
+48774,jogador,restaurado,MAD,,,,,,,,,,pendente
+48774,jogador,restaurado,M05,,,,,,,,,,pendente
+48774,jogador,restaurado,A06,,,,,,,,,,pendente
+48774,híbrido,original,sem_edicao,,,,,,,,,,pendente
+48774,híbrido,original,MAE,,,,,,,,,,pendente
+48774,híbrido,original,MAC,,,,,,,,,,pendente
+48774,híbrido,original,MAD,,,,,,,,,,pendente
+48774,híbrido,original,M05,,,,,,,,,,pendente
+48774,híbrido,original,A06,,,,,,,,,,pendente
+48774,híbrido,corrigido,sem_edicao,,,,,,,,,,pendente
+48774,híbrido,corrigido,MAE,,,,,,,,,,pendente
+48774,híbrido,corrigido,MAC,,,,,,,,,,pendente
+48774,híbrido,corrigido,MAD,,,,,,,,,,pendente
+48774,híbrido,corrigido,M05,,,,,,,,,,pendente
+48774,híbrido,corrigido,A06,,,,,,,,,,pendente
+48774,híbrido,restaurado,sem_edicao,,,,,,,,,,pendente
+48774,híbrido,restaurado,MAE,,,,,,,,,,pendente
+48774,híbrido,restaurado,MAC,,,,,,,,,,pendente
+48774,híbrido,restaurado,MAD,,,,,,,,,,pendente
+48774,híbrido,restaurado,M05,,,,,,,,,,pendente
+48774,híbrido,restaurado,A06,,,,,,,,,,pendente
+52395,jogador,original,sem_edicao,316261,C02-04,1/3/2,1/2/3,1/3/2,1/3/2,FM + PNG revisto,55 estáveis,docs/campanha02.md C02-04 P07-afddfdbb59,conforme
+52395,jogador,original,MAE,316261,C02-10,1/3/2,15/2/3,15/3/2,15/3/2,FM + PNG revisto,55 estáveis,docs/campanha02.md C02-10 P07-c1c7262a27,conforme
+52395,jogador,original,MAC,316261,C02-16,1/3/2,1/2/15,1/15/2,1/15/2,FM + PNG revisto,55 estáveis,docs/campanha02.md C02-16 P07-522f6a5078,conforme
+52395,jogador,original,MAD,316261,C02-22,1/3/2,1/15/3,1/3/15,1/3/15,FM + PNG revisto,55 estáveis,docs/campanha02.md C02-22 P07-6d6638638b,conforme
+52395,jogador,original,M05,316261,C03-04,1/3/2,1/2/3,1/3/2,1/3/2,ano 1983→1979,55 estáveis,docs/PT-M05.md caso 4,conforme
+52395,jogador,original,A06,316261,A06-10,1/3/2,1/2/3,1/3/2,1/3/2,peso 86→67 + 7 efeitos,55 estáveis,docs/PT-A06.md ensaio 10,conforme
+52395,jogador,corrigido,sem_edicao,316261,C02-05,1/3/2,1/3/2,1/3/2,1/3/2,FM + PNG revisto,55 estáveis,docs/campanha02.md C02-05 P07-3d2a79322d,conforme
+52395,jogador,corrigido,MAE,316261,C02-11,1/3/2,15/3/2,15/3/2,15/3/2,FM + PNG revisto,55 estáveis,docs/campanha02.md C02-11 P07-903211750a,conforme
+52395,jogador,corrigido,MAC,316261,C02-17,1/3/2,1/15/2,1/15/2,1/15/2,FM + PNG revisto,55 estáveis,docs/campanha02.md C02-17 P07-5d463fe9ba,conforme
+52395,jogador,corrigido,MAD,316261,C02-23,1/3/2,1/3/15,1/3/15,1/3/15,FM + PNG revisto,55 estáveis,docs/campanha02.md C02-23 P07-6d0a497d2a,conforme
+52395,jogador,corrigido,M05,316261,C03-05,1/3/2,1/3/2,1/3/2,1/3/2,ano 1983→1979,55 estáveis,docs/PT-M05.md caso 5,conforme
+52395,jogador,corrigido,A06,316261,A06-11,1/3/2,1/3/2,1/3/2,1/3/2,peso 86→67 + 7 efeitos,55 estáveis,docs/PT-A06.md ensaio 11,conforme
+52395,jogador,restaurado,sem_edicao,316261,C02-06,1/3/2,1/2/3,1/3/2,1/3/2,FM + PNG revisto,55 estáveis,docs/campanha02.md C02-06 P07-d12018b104,conforme
+52395,jogador,restaurado,MAE,316261,C02-12,1/3/2,15/2/3,15/3/2,15/3/2,FM + PNG revisto,55 estáveis,docs/campanha02.md C02-12 P07-f81a2a1277,conforme
+52395,jogador,restaurado,MAC,316261,C02-18,1/3/2,1/2/15,1/15/2,1/15/2,FM + PNG revisto,55 estáveis,docs/campanha02.md C02-18 P07-9450ce4467,conforme
+52395,jogador,restaurado,MAD,316261,C02-24,1/3/2,1/15/3,1/3/15,1/3/15,FM + PNG revisto,55 estáveis,docs/campanha02.md C02-24 P07-4ee41827b7,conforme
+52395,jogador,restaurado,M05,316261,C03-06,1/3/2,1/2/3,1/3/2,1/3/2,ano 1983→1979,55 estáveis,docs/PT-M05.md caso 6,conforme
+52395,jogador,restaurado,A06,316261,A06-12,1/3/2,1/2/3,1/3/2,1/3/2,peso 86→67 + 7 efeitos,55 estáveis,docs/PT-A06.md ensaio 12,conforme
+52395,híbrido,original,sem_edicao,2882,C02-01,14/11/3,14/3/11,14/11/3,14/11/3,FM + PNG revisto,55 estáveis,docs/campanha02.md C02-01 P07-91c0eb3f8d,conforme
+52395,híbrido,original,MAE,2882,C02-07,14/11/3,17/3/11,17/11/3,17/11/3,FM + PNG revisto,55 estáveis,docs/campanha02.md C02-07 P07-e76634d181,conforme
+52395,híbrido,original,MAC,2882,C02-13,14/11/3,14/3/17,14/17/3,14/17/3,FM + PNG revisto,55 estáveis,docs/campanha02.md C02-13 P07-8c92bf92c0,conforme
+52395,híbrido,original,MAD,2882,C02-19,14/11/3,14/17/11,14/11/17,14/11/17,FM + PNG revisto,55 estáveis,docs/campanha02.md C02-19 P07-0661c52aa8,conforme
+52395,híbrido,original,M05,,,,,,,,,,pendente
+52395,híbrido,original,A06,,,,,,,,,,pendente
+52395,híbrido,corrigido,sem_edicao,2882,C02-02,14/11/3,14/11/3,14/11/3,14/11/3,FM + PNG revisto,55 estáveis,docs/campanha02.md C02-02 P07-545cb160c8,conforme
+52395,híbrido,corrigido,MAE,2882,C02-08,14/11/3,17/11/3,17/11/3,17/11/3,FM + PNG revisto,55 estáveis,docs/campanha02.md C02-08 P07-9393e1d9a2,conforme
+52395,híbrido,corrigido,MAC,2882,C02-14,14/11/3,14/17/3,14/17/3,14/17/3,FM + PNG revisto,55 estáveis,docs/campanha02.md C02-14 P07-03d50b610a,conforme
+52395,híbrido,corrigido,MAD,2882,C02-20,14/11/3,14/11/17,14/11/17,14/11/17,FM + PNG revisto,55 estáveis,docs/campanha02.md C02-20 P07-c524484d77,conforme
+52395,híbrido,corrigido,M05,,,,,,,,,,pendente
+52395,híbrido,corrigido,A06,,,,,,,,,,pendente
+52395,híbrido,restaurado,sem_edicao,2882,C02-03,14/11/3,14/3/11,14/11/3,14/11/3,FM + PNG revisto,55 estáveis,docs/campanha02.md C02-03 P07-bb3602605f,conforme
+52395,híbrido,restaurado,MAE,2882,C02-09,14/11/3,17/3/11,17/11/3,17/11/3,FM + PNG revisto,55 estáveis,docs/campanha02.md C02-09 P07-0c40e7009f,conforme
+52395,híbrido,restaurado,MAC,2882,C02-15,14/11/3,14/3/17,14/17/3,14/17/3,FM + PNG revisto,55 estáveis,docs/campanha02.md C02-15 P07-59fb016dd1,conforme
+52395,híbrido,restaurado,MAD,2882,C02-21,14/11/3,14/17/11,14/11/17,14/11/17,FM + PNG revisto,55 estáveis,docs/campanha02.md C02-21 P07-9a6f3e06eb,conforme
+52395,híbrido,restaurado,M05,,,,,,,,,,pendente
+52395,híbrido,restaurado,A06,,,,,,,,,,pendente
+52512,jogador,original,sem_edicao,,,,,,,,,,pendente
+52512,jogador,original,MAE,,,,,,,,,,pendente
+52512,jogador,original,MAC,,,,,,,,,,pendente
+52512,jogador,original,MAD,,,,,,,,,,pendente
+52512,jogador,original,M05,,,,,,,,,,pendente
+52512,jogador,original,A06,,,,,,,,,,pendente
+52512,jogador,corrigido,sem_edicao,,,,,,,,,,pendente
+52512,jogador,corrigido,MAE,,,,,,,,,,pendente
+52512,jogador,corrigido,MAC,,,,,,,,,,pendente
+52512,jogador,corrigido,MAD,,,,,,,,,,pendente
+52512,jogador,corrigido,M05,,,,,,,,,,pendente
+52512,jogador,corrigido,A06,,,,,,,,,,pendente
+52512,jogador,restaurado,sem_edicao,,,,,,,,,,pendente
+52512,jogador,restaurado,MAE,,,,,,,,,,pendente
+52512,jogador,restaurado,MAC,,,,,,,,,,pendente
+52512,jogador,restaurado,MAD,,,,,,,,,,pendente
+52512,jogador,restaurado,M05,,,,,,,,,,pendente
+52512,jogador,restaurado,A06,,,,,,,,,,pendente
+52512,híbrido,original,sem_edicao,,,,,,,,,,pendente
+52512,híbrido,original,MAE,,,,,,,,,,pendente
+52512,híbrido,original,MAC,,,,,,,,,,pendente
+52512,híbrido,original,MAD,,,,,,,,,,pendente
+52512,híbrido,original,M05,,,,,,,,,,pendente
+52512,híbrido,original,A06,,,,,,,,,,pendente
+52512,híbrido,corrigido,sem_edicao,,,,,,,,,,pendente
+52512,híbrido,corrigido,MAE,,,,,,,,,,pendente
+52512,híbrido,corrigido,MAC,,,,,,,,,,pendente
+52512,híbrido,corrigido,MAD,,,,,,,,,,pendente
+52512,híbrido,corrigido,M05,,,,,,,,,,pendente
+52512,híbrido,corrigido,A06,,,,,,,,,,pendente
+52512,híbrido,restaurado,sem_edicao,,,,,,,,,,pendente
+52512,híbrido,restaurado,MAE,,,,,,,,,,pendente
+52512,híbrido,restaurado,MAC,,,,,,,,,,pendente
+52512,híbrido,restaurado,MAD,,,,,,,,,,pendente
+52512,híbrido,restaurado,M05,,,,,,,,,,pendente
+52512,híbrido,restaurado,A06,,,,,,,,,,pendente

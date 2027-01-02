@@ -1,0 +1,15 @@
+{
+  "versao": 1,
+  "original": "e7ba25394eb1f69fc73814a4cbe198a45a5681670f7472a07d9ba9f2a0b3fb07",
+  "resultado": "d067d1313423927404caad1fc744b0c9ba7d3fcc08f0b46161ac8ac43a14b3ef",
+  "patches": [
+    {
+      "id": "PT-P07",
+      "conflitos": [],
+      "alteracoes": [
+        {"rid": 845, "il": 486, "antes": "7e1e030004", "depois": "7e1f030004"},
+        {"rid": 845, "il": 510, "antes": "7e1f030004", "depois": "7e1e030004"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+# FMRTE2008.patches
+
+Correções pontuais e reversíveis do editor original FMRTE 2008. Cada correção deve identificar o defeito, limitar a alteração às instruções necessárias e demonstrar a restauração byte a byte. O editor e as partidas ficam fora do repositório.
+
+## PT-P07 · Gravação de MAC e MAD
+
+O editor original troca os valores de meia-atacante central e direito ao gravar posições, inclusive sem edição. O [manifesto](patches/PT-P07.json) troca duas referências no método RID 845 (IL 486 e 510). Apenas dois bytes mudam. Veja o [mapa](matriz/PT-P07.csv) e os [perfis](matriz/PT-P07-builds.csv).
+
+Na [Campanha 02](https://github.com/marcosvilhena87/FMRTE2008.patches.00/blob/8cf28712587faefb8d95b1582f22c2a01eb284d8/docs/campanha02.md), a build 52395 teve oito primeiras gravações corretas em oito ensaios com a cópia corrigida. Original e restaurado reproduziram a inversão. Os quatro cenários foram gravar sem editar e editar MAE, MAC ou MAD isoladamente. A [grade histórica](matriz/PT-P07-homologacao.csv) também inclui outros casos. As builds 44497, 48774 e 52512 seguem sem homologação dinâmica aqui.
+
+## Uso no PowerShell
+
+Com Python 3, na raiz do projeto, ajuste o caminho do editor. Use destinos novos e mantenha a cópia corrigida junto do arquivo de backup. Para validar no jogo, use uma cópia da partida.
+
+```powershell
+$env:FMRTE_EXE = 'C:\FMRTE2008\FMRTE.exe'
+$plano = 'patches/PT-P07.json'
+py -3 -m tools.verificar $env:FMRTE_EXE
+py -3 -m unittest discover -s tests -v
+py -3 -m tools.patches simular $env:FMRTE_EXE $plano
+py -3 -m tools.patches aplicar $env:FMRTE_EXE $plano corrigido.exe
+py -3 -m tools.patches reverter corrigido.exe $plano restaurado.exe
+(Get-FileHash $env:FMRTE_EXE).Hash -eq (Get-FileHash .\restaurado.exe).Hash
+```
+
+A comparação deve retornar True. A aplicação preserva a entrada e cria corrigido.exe.original.bak. A reversão valida a cópia e o backup antes de gerar restaurado.exe. Ela não desfaz edições já gravadas na partida. Sem FMRTE_EXE, a suíte pula os testes de integração.
+
+## Origem
+
+O aplicador, o verificador, o manifesto, os testes e os dados de referência vieram da [revisão 8cf2871](https://github.com/marcosvilhena87/FMRTE2008.patches.00/tree/8cf28712587faefb8d95b1582f22c2a01eb284d8). Os experimentos de clonagem e as demais correções permanecem na origem.
