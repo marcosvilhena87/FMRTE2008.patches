@@ -31,6 +31,36 @@ def validar(raw,peso):
 
 
 class Ponte(unittest.TestCase):
+    def test_preparacao(self):
+        from unittest.mock import patch
+        from tools.a05134 import preparar as pre
+        from tools.a0513 import LISTA
+        from struct import pack_into
+        b=preparar()
+        self.assertEqual(pre(b.ler)['simulacao'],'recusada')
+        b.blocos[0x30000][456]=1
+        pack_into('<II',b.blocos[LISTA-4],8,3,3)
+        b.blocos[0x10000].extend((0x60000).to_bytes(4,'little'))
+        b.blocos[0x60000]=bytearray(4)
+        antes={p:bytes(v) for p,v in b.blocos.items()}
+        digest=verificar(b.ler)['fichas'][1]['contrato']
+        with patch('tools.a05131.ANTERIOR',digest):
+            r=pre(b.ler)
+        self.assertEqual(r['simulacao'],'uma_alteracao_e_duas_restauracoes_em_copias')
+        self.assertFalse(r['gravacao_autorizada'])
+        self.assertEqual(r['previa']['envios'],0)
+        self.assertEqual(antes,b.blocos)
+
+    def test_instabilidade(self):
+        from tools.a05134 import preparar as pre
+        b=preparar()
+        def ler(p,n):
+            if p==0x30000+8004:
+                b.blocos[p-4][-1]^=1
+            return b.ler(p,n)
+        with self.assertRaisesRegex(ValueError,'instável'):
+            pre(ler)
+
     def test_imagem(self):
         b,order,raw=montar()
         self.assertEqual(len(b.blocos[0x20000]),444)

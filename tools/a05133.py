@@ -4,7 +4,8 @@ from .a05131 import vinculos
 
 
 class Replica:
-    def __init__(self, blocos):
+    def __init__(self, blocos, *, sondas=None):
+        self.sondas=dict(sondas or {})
         self.dados={p:bytearray(v) for p,v in blocos.items()}
         self.envios=self.reparos=0
         self.estado='pronta'
@@ -26,6 +27,8 @@ class Replica:
             for base,v in self.dados.items():
                 if base<=p and p+n<=base+len(v):
                     return bytes(v[p-base:p-base+n])
+            if (p,n) in self.sondas:
+                return self.sondas[p,n]
             raise ValueError('Leitura incompleta')
         return amostra(ler,(2111614,2882),mapa(),auditar=vinculos)
 

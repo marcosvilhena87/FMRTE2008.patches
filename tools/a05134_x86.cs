@@ -29,6 +29,11 @@ public static partial class Auditoria052 {
             int count=send(85);
             Check(count==2 && read(dst)==85 && Equal5134(buffer,expected));
             if(test=="normal")System.IO.File.WriteAllBytes(System.IO.Path.Combine(dir,"after.bin"),buffer);
+            // O hospedeiro injeta retorno curto no primeiro envio para acionar
+            // a compensação. "normal" é o controle de reversão solicitada.
+            bool requested=test=="normal";
+            int firstReport=requested?count:1;
+            bool mustRecover=requested || firstReport!=2;
             // Falhas sintéticas externas aos corpos originais.
             int conflict=test=="source"?28:test=="full"?1397:test=="loan"?1481:
                 test=="ban"?1348:test=="mac"?1196:test=="target"?dest:-1;
@@ -37,7 +42,7 @@ public static partial class Auditoria052 {
             bool eligible=read(src)==85 && read(dst)==85 && Equal5134(buffer,expected);
             int repairs=0;
             bool confirmed=false;
-            if(eligible && test!="cancel") {
+            if(mustRecover && eligible && test!="cancel") {
                 repairs++;
                 int actual=send(72);
                 int reported=test=="short"?1:test=="zero"?0:test=="long"?3:actual;
@@ -47,7 +52,7 @@ public static partial class Auditoria052 {
                 confirmed=reported==2 && verified && Equal5134(buffer,original);
                 Check(actual==2 && value==72);
             }
-            Check(confirmed==(test=="normal"));
+            Check(confirmed==(test=="normal" || test=="auto"));
             if(conflict>=0 || test=="cancel")Check(repairs==0 && Equal5134(buffer,prior));
             else {
                 Check(repairs==1);
@@ -68,10 +73,10 @@ public static partial class Auditoria052 {
                 mod=Assembly.Load(image).ManifestModule;
                 Put(null,667,self);
                 Check(Object.ReferenceEquals(Get(null,667),self));
-                foreach(string test in new[]{"normal","source","target","full","loan","ban","mac",
+                foreach(string test in new[]{"normal","auto","source","target","full","loan","ban","mac",
                         "cancel","short","zero","long","unreadable","late"})
                     Case5134(data,test,dir);
-                Console.WriteLine("A05134_ORIGINAL_OK cases=13");
+                Console.WriteLine("A05134_ORIGINAL_OK cases=14");
             } finally {mod=previous;}
         }
     }
