@@ -49,6 +49,15 @@ public static partial class Auditoria052 {
         foreach(int[] keys in new int[][]{new int[0],new[]{20,-1},new[]{20,64},new[]{20,0},
                  new[]{20,10},new[]{20,12},new[]{20,20},new[]{20,21},new[]{20,22},new[]{20,30,20}})
             Click56(panel,keys,0,0,typeof(InvalidOperationException),10,800,false);
+        // Origem removida, fora da lista, ponteiro obsoleto ou ID obsoleto.
+        foreach(int index in new int[]{-1,64,0,11}) {
+            Put(panel,1067,index);
+            Click56(panel,new[]{20},0,0,typeof(InvalidOperationException),10,800,false);
+        }
+        Put(panel,1067,10);
+        Put(Get(panel,1068),734,999);
+        Click56(panel,new[]{20},0,0,typeof(InvalidOperationException),10,800,false);
+        Put(Get(panel,1068),734,10);
         int[] batch={20,30,40};
         Click56(panel,batch,0,339,null,10,800,false);
         Click56(panel,batch,32767,339,null,10,800,false);
@@ -56,7 +65,7 @@ public static partial class Auditoria052 {
         Click56(panel,batch,0,339,null,15,800,false);
         Click56(panel,batch,0,118,typeof(IndexOutOfRangeException),10,236,false);
         Click56(panel,batch,0,339,null,10,800,true);
-        Check(total56==30);
+        Check(total56==35);
         Console.WriteLine("A056_CLR_X86_OK cases="+total56);
     }
 }
