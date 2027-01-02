@@ -43,6 +43,7 @@ try {
     $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a05132_x86.cs'))
     $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a05133_x86.cs'))
     $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a05134_x86.cs'))
+    $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a05135_x86.cs'))
     Add-Type -TypeDefinition $code -ReferencedAssemblies System.Windows.Forms,System.Drawing,System
     [Auditoria052]::Run($bytes,$false)
     $lab7 = Join-Path $dir 'v7.lab'
@@ -100,6 +101,7 @@ try {
     python -c "import sys,runpy;sys.path.insert(0,'tests');runpy.run_module('test_a05134',run_name='__main__')" $dir montar
     if ($LASTEXITCODE) {throw 'Banco 05134'}
     [Auditoria052]::Run05134([IO.File]::ReadAllBytes($Original),$dir)
+    [Auditoria052]::Run05135([IO.File]::ReadAllBytes($Original))
     python -c "import sys,runpy;sys.path.insert(0,'tests');runpy.run_module('test_a05134',run_name='__main__')" $dir conferir
     if ($LASTEXITCODE) {throw 'Verificacao 05134'}
 } finally {
