@@ -3,6 +3,10 @@ public static partial class Auditoria052 {
     static void External512(int rid) {
         Reset(); Put(null,669,new int[800]);Put(null,868,32);Put(null,869,48);
         object panel=Blank(M512(rid).DeclaringType),p=Player(70000,1,85);
+        object last=Player(71000,2,72);
+        foreach(object player in new[]{p,last}) {
+            Put(player,735,1);Put(player,736,1);Put(Get(player,737),704,25);
+        }
         Put(p,740,null);
         Put(Get(p,739),366,72000);
         using(var combo=new ComboBox())
@@ -14,6 +18,7 @@ public static partial class Auditoria052 {
                 for(int i=0;i<48;i++)moves.Items.Add(i.ToString(),i==1);
                 Put(panel,3,moves);Put(panel,18,p);
             } else if(rid==423) {
+                date.Value=new DateTime(1991,4,2);
                 Put(panel,541,p);Put(panel,497,combo);Put(panel,496,date);
                 Put(panel,477,value);Put(panel,478,ask);
             } else {
@@ -23,7 +28,7 @@ public static partial class Auditoria052 {
                 Array teams=Array.CreateInstance(F(1027).FieldType.GetElementType(),1);
                 object team=Blank(teams.GetType().GetElementType());
                 Array roster=Array.CreateInstance(p.GetType(),2);
-                roster.SetValue(p,0);
+                roster.SetValue(p,0);roster.SetValue(last,1);
                 Put(team,1065,roster);teams.SetValue(team,0);
                 Put(club,1027,teams);Put(panel,1227,club);
             }
@@ -31,6 +36,15 @@ public static partial class Auditoria052 {
             M512(rid).Invoke(panel,rid<1000?null:new object[]{null,EventArgs.Empty});
             Console.WriteLine("A0512 external="+rid+" attempts="+Read(1272)/2);
             Check(Read(1272)==250);
+            if(rid==20)Check(Convert.ToInt64(Get(Get(p,737),723))!=0);
+            if(rid==423)Check(Convert.ToInt32(Get(Get(p,737),718))==1991);
+            if(rid>=1144) {
+                int field=rid==1144?736:rid==1145?735:704;
+                int first=Convert.ToInt32(Get(rid==1146?Get(p,737):p,field));
+                int final=Convert.ToInt32(Get(rid==1146?Get(last,737):last,field));
+                Console.WriteLine("A0512 roster="+rid+" first="+first+" last="+final);
+                Check(first==(rid==1146?10000:0) && final==(rid==1146?25:1));
+            }
         }
     }
     static readonly int[] Hybrid512=new int[865];
@@ -121,7 +135,9 @@ public static partial class Auditoria052 {
                     for(int k=2;k<=4;k++)expected[Address512(Root510(k),(k+1)%2,f)]=initial[Address512(Root510(1),0,f)];
                 for(int i=0;i<bank.Length;i++)Check(bank[i]==expected[i]);
                 for(int i=0;i<15;i++)opts.SetItemChecked(i,true);
+                bank[Root510(2)+28]=73;
                 button.PerformClick();Check(session.completed && session.confirmed==0 && Read(870)==300);
+                Check(bank[Root510(2)+28]==73);
             }
             Console.WriteLine("A0512 original="+lang+" partial="+partial+" attempts="+Read(870));
         }
