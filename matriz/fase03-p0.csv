@@ -1,5 +1,5 @@
 etapa,id,requer_ensaio,gravidade,referencias,rids,interacoes,controles,proposta,criterio_de_aceite,decisao
-03.1,M01,-,alta,2,1409 1410 1415,M04 M02 M03 S06,44 45,Validar abertura e ciclo do identificador primeiro em réplica,Negar abertura sem I/O e permitir nova tentativa com fechamento único,primeiro ensaio
+03.1,M01,-,alta,2,1409 1410 1415,M04 M02 M03 S06,44 45,Validar abertura e ciclo do identificador primeiro em réplica,Negar abertura sem I/O e permitir nova tentativa com fechamento único,piloto reversível em laboratório com M04 e propagação na interface pendentes
 03.2,M02,M01,alta,2,1411 1417 598 599,M01 M04 S06,12 16 44 45,Distinguir falha de zero antes de converter,Recusar retorno falso e leitura curta nos 16 consumidores sem habilitar salvamento,aguarda M01
 03.3,M03,M01 M02,alta,2,1412 1413 1418 602 603 604 605 1394,M01 M02 M04 M06,06 38 41 42 44 45,Conferir indicador e largura efetivamente solicitada,Parar após falha e impedir falso sucesso inclusive na rota direta 1394,aguarda serviços de leitura
 03.4,A05,M02 M03,crítica,4,1085 749 357 364,A03 A04 A06 M02 M03,01 02 03 04 08 09 29 33 52,Isolar as referências contratuais em objeto privado no clique,Origem com FULL e LOAN e dois destinos com Relations intactas e nenhum envio contratual,sem promoção da v9 ou v13
