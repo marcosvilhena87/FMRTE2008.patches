@@ -3,7 +3,7 @@ from collections import Counter
 from .a057_lab import replica as base
 from .verificar import SHA, analisar, contar, exigir, resumo
 
-FINAL = "a4526b6dd61b964f3aeaf9e24b27d128a8a60ea9607c4a978b01e2c47b7fb205"
+FINAL = "7808755096a3ebdd1ebbc0962860d3830506e6efb35e062add42491be5fd5e0e"
 PLANO = dict(versao=11,id="PT-A06-lote-lab",original=SHA,resultado=FINAL)
 
 
@@ -20,6 +20,11 @@ def replica(original):
     exigir(b[p+750:p+756]==h('09 6fed020006'),'Chamada inesperada')
     b[p+750:p+756] = bytes(6)
     contar(b[p:p+981],Counter())
+    # 1411 mantém alocação e saída. Simular BOOL e contagem, sem chamada nativa.
+    p,a,_ = c[1411]
+    exigir(a[22:28]==h('288905000626'),'Leitura inesperada')
+    b[p+11:p+28] = h('7e60050004 0b 7ef8040004 2d02 15 0b 0000')
+    contar(b[p:p+33],Counter())
     return bytes(b)
 
 

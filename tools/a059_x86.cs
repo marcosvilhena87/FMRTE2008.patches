@@ -57,15 +57,29 @@ public static partial class Auditoria052 {
             Check(!seen[r]);seen[r]=true;
             values[r]=log[j+1];
         }
+        // Comparar a partição da v9 por posição com a da v11 por deslocamento.
+        int[] hybrid={15,16,17,18,21,20,19,22,23,24,25,26,27,28,29,10,11,12,13,14};
+        for(int j=2;j<113;j++) {
+            int index=profile==1 && j>=10 && j<30?hybrid[j-10]:j;
+            int offset=(log[2*j]-ptr)/16;
+            Check(Group59(offset)==(offset==859?-1:Group57(index)));
+        }
         Check(seen[764]==(profile==0) && seen[1293]==(profile==1));
         Check(seen[859] && seen[748] && seen[753]);
         return values;
     }
     sealed class Fault59:Exception {}
+    static MethodBase reader59;
+    static object readerInstance59;
     static int Read59(int value,int width,int step,int fault,int mode) {
         bool ok=step!=fault || mode!=0;
         int count=step!=fault || mode==0?width:mode==1?0:mode==2?width-1:width+1;
-        if(!ok || count!=width)throw new Fault59();
+        Put(null,1376,count);Put(null,1272,ok?1:0);
+        object[] args={IntPtr.Zero,(uint)width,0};
+        byte[] buffer=(byte[])reader59.Invoke(readerInstance59,args);
+        int actual=(int)args[2];
+        Check(actual==(ok?count:-1));
+        if(buffer.Length!=width || actual!=width)throw new Fault59();
         return value;
     }
     static void Test59(int[][] initial,int profile,int mask,int fault,int mode,int focus) {
@@ -103,8 +117,10 @@ public static partial class Auditoria052 {
         }
     }
     public static void Run059(byte[] image) {
-        SelectImage(image,"a4526b6dd61b964f3aeaf9e24b27d128a8a60ea9607c4a978b01e2c47b7fb205");
+        SelectImage(image,"7808755096a3ebdd1ebbc0962860d3830506e6efb35e062add42491be5fd5e0e");
         mod.ResolveMethod(0x060002ef).Invoke(null,new object[]{64});
+        reader59=mod.ResolveMethod(0x06000583);
+        readerInstance59=Blank(reader59.DeclaringType);
         foreach(int profile in new[]{0,1}) {
             object[] batch=Capture59(profile);
             Put(null,868,32);Put(null,869,48);
