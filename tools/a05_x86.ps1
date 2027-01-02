@@ -40,6 +40,7 @@ try {
     $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a0510_x86.cs'))
     $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a0511_x86.cs'))
     $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a0512_x86.cs'))
+    $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a05132_x86.cs'))
     Add-Type -TypeDefinition $code -ReferencedAssemblies System.Windows.Forms,System.Drawing,System
     [Auditoria052]::Run($bytes,$false)
     $lab7 = Join-Path $dir 'v7.lab'

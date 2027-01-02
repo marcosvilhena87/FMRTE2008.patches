@@ -82,7 +82,7 @@ public static partial class Auditoria052 {
         for(int i=0;i<bank.Length;i++)Check(bank[i]==initial[i]);
         return true;
     }
-    static void Panel512(string lang,string[] lines,bool partial) {
+    static void Panel512(string lang,string[] lines,bool partial,bool weight=false) {
         var strings=new System.Collections.SortedList();
         foreach(string line in lines) {
             var parts=line.Split('\t');
@@ -101,6 +101,13 @@ public static partial class Auditoria052 {
             for(int f=748;f<=864;f++)if(Expected511(f)>=0 && f!=764)
                 bank[Address512(root,type,f)]=f-740+10*k;
         }
+        if(weight) {
+            Seed510(bank,1,false,2111614,85);
+            Seed510(bank,2,true,2882,72);
+            int root=Root510(2);
+            bank[bank[root+204]+48]=11;
+            bank[bank[root+204]+49]=3;
+        }
         int[] initial=(int[])bank.Clone();
         Console.WriteLine("A0512 ctor="+lang);
         using(var panel=(UserControl)Activator.CreateInstance(M512(1085).DeclaringType,true)) {
@@ -112,11 +119,15 @@ public static partial class Auditoria052 {
             Check(opts.Items.Count==15);
             for(int i=0;i<15;i++) {
                 Check((string)opts.Items[i]==(string)strings[(i<6?5005+i:5011+i).ToString()]);
-                opts.SetItemChecked(i,false);
+                opts.SetItemChecked(i,weight && i<14);
             }
-            for(int k=2;k<=4;k++)list.Items.Add(new System.Collections.Generic.KeyValuePair<int,string>(k,"T"+k));
+            for(int k=2;k<=(weight?2:4);k++)list.Items.Add(new System.Collections.Generic.KeyValuePair<int,string>(k,"T"+k));
             var session=new Session511{panel=panel,options=opts,players=list,fault=partial?"false":"",mapped=true,resolve=Address512};
             list.SelectedIndexChanged+=session.Selected;
+            if(weight) {
+                Weight5132(button,session,bank,initial,lang);
+                return;
+            }
             try {button.PerformClick();Check(!partial);}
             catch(InvalidOperationException) {if(!partial)throw;}
             Check(list.Items.Count==3);
@@ -149,6 +160,7 @@ public static partial class Auditoria052 {
         VerifyMap512(rows);
         foreach(string lang in new[]{"portugues","english"}) {
             Panel512(lang,lines,false);Panel512(lang,lines,true);
+            Panel512(lang,lines,false,true);
         }
         Console.WriteLine("A0512_CLR_X86_OK");
     }
