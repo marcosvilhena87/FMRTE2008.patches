@@ -188,3 +188,35 @@ class Laboratorio(unittest.TestCase):
         self.assertEqual(locais[3][737]["valor"], 9876)
         self.assertEqual(self.contratos(locais[3]), [])
         self.assertEqual(self.contratos(origem), [(1000,740), (1000,739)])
+
+    def test_sequencia_com_falha_e_mudanca_da_origem(self):
+        origem = jogador(1000, 3)
+        banco = {k:jogador(k,3) for k in (1000,2000,3000)}
+        inicial = deepcopy(banco)
+        primeiro = {1:2000}
+        trecho(self.depois,0x31,0xfc,{1068:origem},primeiro,banco)
+        self.assertEqual(self.contratos(primeiro[3]), [])
+        self.assertEqual(banco, inicial)
+        # Falha antes do segundo destino. Não presumir rollback do primeiro.
+        with self.assertRaises(KeyError):
+            trecho(self.depois,0x31,0xfc,{1068:origem},{1:4000},banco)
+        self.assertEqual(banco, inicial)
+        banco[1000][737]['valor'] = 9001
+        banco[1000][739] = (1000, 'novo contrato')
+        banco[1000][740] = None
+        antes = deepcopy(banco)
+        segundo = {1:3000}
+        trecho(self.depois,0x31,0xfc,{1068:origem},segundo,banco)
+        self.assertEqual(self.contratos(segundo[3]), [])
+        self.assertEqual(primeiro[3][737]['valor'], 2000)
+        self.assertEqual(segundo[3][737]['valor'], 9001)
+        self.assertEqual(banco, antes)
+        self.assertEqual(origem, inicial[1000])
+
+    def test_limite_autoclonagem(self):
+        # Contraexemplo A03. O piloto não veta a origem como destino.
+        origem = jogador(1000,3)
+        locais = {1:1000}
+        trecho(self.depois,0x31,0xfc,{1068:origem},locais,{1000:origem})
+        self.assertEqual(locais[3][729],origem[729])
+        self.assertEqual(self.contratos(locais[3]),[])
