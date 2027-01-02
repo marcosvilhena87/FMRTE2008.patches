@@ -7,7 +7,7 @@ from .a05131 import verificar, vinculos
 from .a05133 import Replica
 
 
-def preparar(ler):
+def capturas(ler):
     ids=(2111614,2882)
     rows=mapa()
     def capturar():
@@ -36,6 +36,11 @@ def preparar(ler):
                 exigir(ref not in blocos or blocos[ref]==leituras[ref,4],'Referência ambígua')
                 blocos[ref]=leituras[ref,4]
 
+    return fichas,blocos,leituras
+
+
+def preparar(ler):
+    fichas,blocos,leituras=capturas(ler)
     def replay(p,n):
         return leituras[p,n]
     r=verificar(replay)

@@ -18,10 +18,11 @@ def resumo(path):
         return hashlib.file_digest(f,'sha256').hexdigest()
 
 
-def duplicar(origem):
+def duplicar(origem, *, fase="02135"):
+    exigir(fase in ("02135","02136"),"Fase inválida")
     exigir(origem.is_file() and origem.suffix.lower()=='.fm' and origem.stat().st_size>0,
            'Selecione um arquivo .fm não vazio')
-    destino=origem.with_name('A06-02135-'+uuid.uuid4().hex[:12]+'.fm')
+    destino=origem.with_name('A06-'+fase+'-'+uuid.uuid4().hex[:12]+'.fm')
     parcial=destino.with_suffix('.parcial')
     h=hashlib.sha256()
     with origem.open('rb') as src, parcial.open('xb') as out:
