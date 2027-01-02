@@ -104,3 +104,7 @@ O [ensaio do Clone Center](docs/fase02-13-2.md) isolou o peso em O+28 nos dois p
 ### Fase 02.13.3 · Revalidação e recuperação
 
 A [auditoria do peso](docs/fase02-13-3.md) cobre alterações na origem e no destino, cópias incompletas e recuperação condicionada ao estado observado. A compensação funciona em réplicas privadas. Conflitos encerram a sessão e podem deixar o peso alterado. A partida permanece protegida contra escrita pelo coletor.
+
+### Fase 02.13.4 · Compensação pelos RIDs originais
+
+O [ensaio de recuperação](docs/fase02-13-4.md) usa 604 e 598 intactos em um vetor privado no CLR x86. O [pré-ensaio na 52395](tools/a05134.ps1) lê a partida e testa os efeitos em cópias Python. A gravação no jogo continua bloqueada.
