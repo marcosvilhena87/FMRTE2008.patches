@@ -43,12 +43,12 @@ public static partial class Auditoria052 {
                 }
             }
         }
-        Check(Read(1272)==fail);
+        Check(Read(1272)==(Read(866)==0?fail:Read(866)));
         for(int j=0;j<bank.Length;j++)Check(bank[j]==before[j]);
         runs510++;
     }
     public static void Run0510(byte[] image) {
-        SelectImage(image,"aa6315ea8bd78dd204b71df7ae72827c817a71040f8235b09d291d3b30e2f109");
+        SelectImage(image,"33c4dd1d6e9a24dc2dd18649e62ae078fda687b2866774f77cc22a02cecf6385");
         mod.ResolveMethod(0x060002ef).Invoke(null,new object[]{8});
         Put(null,745,Table510);Put(null,764,28);Put(null,1293,-264);
         int[] ids={2111614,2882,3100,4100};
@@ -67,6 +67,11 @@ public static partial class Auditoria052 {
                 int o=Root510(k),p=o+(types[k-1]==1?292:236);
                 foreach(int a in new[]{Table510+4*k,o,p,p+20,o+28})
                     Trial510(bank,a,0,false,ids,types);
+                foreach(int a in new[]{o,p,p+20,o+28}) {
+                    Put(null,866,a);
+                    Trial510(bank,-1,0,false,ids,types);
+                    Put(null,866,0);
+                }
                 foreach(int a in new[]{Table510+4*k,o,p,p+20}) {
                     int save=bank[a];bank[a]=0;
                     Trial510(bank,-1,0,false,ids,types);
@@ -85,7 +90,7 @@ public static partial class Auditoria052 {
             bank[Root510(4)+312]=ids[0];
             Trial510(bank,-1,0,false,ids,types);
         }
-        Check(runs510==72);
+        Check(runs510==88);
         int reads=0;
         foreach(int rid in new[]{598,599}) {
             int width=rid==598?2:4;

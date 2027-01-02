@@ -4,7 +4,7 @@ from .a054 import campo
 from .a059 import replica as anterior
 from .verificar import SHA, analisar, contar, exigir, resumo
 
-FINAL = "aa6315ea8bd78dd204b71df7ae72827c817a71040f8235b09d291d3b30e2f109"
+FINAL = "33c4dd1d6e9a24dc2dd18649e62ae078fda687b2866774f77cc22a02cecf6385"
 PLANO = dict(versao=12,id="PT-A06-perfil-lab",build=52395,original=SHA,resultado=FINAL)
 h = bytes.fromhex
 ERRO = h('7232950070 73db01000a 7a')
@@ -64,13 +64,17 @@ def replica(original):
         tamanho=bytes([22+width])
         consultar=h('737d050006 02 d3')+tamanho+h('1200 6f83050006 26 06')+tamanho
         # Valores sintéticos em células indexadas por endereço, após validar a contagem.
-        instalar(n,guarda(consultar,0x2e)+campo(126,669)+h('02 94')+
+        # Se 866 coincidir, somente a próxima leitura desse endereço falhará.
+        armar=h('02')+campo(126,866)+h('3306 02')+campo(128,1272)
+        instalar(n,guarda(consultar,0x2e)+armar+campo(126,669)+h('02 94')+
                  (h('68') if n==598 else b'')+h('2a'))
     instalar(780,c[780][1])
     instalar(714,c[714][1])
     # Mesma escolha de deslocamento de 715. Não carregar campos fora do ensaio.
     def peso(offset):
-        return h('02 03')+campo(126,offset)+h('58 2856020006')+campo(125,712)+h('2a')
+        ler=h('03')+campo(126,offset)+h('58 2856020006')
+        return (h('02')+ler+campo(125,712)
+                +guarda(ler+h('02')+campo(123,712),0x2e)+h('2a'))
     instalar(715,h('02 03')+campo(125,703)+h('02')+campo(123,724)
              +bytes([0x2c,len(peso(1293))])+peso(1293)+peso(764))
     instalar(747,carga())
