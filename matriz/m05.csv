@@ -1,0 +1,8 @@
+rid,il_original,rota,efeito_v20
+422,0599 05A9 05B2 05D4,ano e ordinal para o seletor de data,preservada
+423,0047 006D 0156,705 e 703 seguidos de 749,ano por 604 e atualização local por 705 somente após confirmação
+715,028C 029E,carga comum de ordinal e ano,preservada
+716,02BF 0367 037F,peso ordinal e ano por 604,fora do clique isolado
+716,0066 010E 0126,peso ordinal e ano na rota híbrida,veto híbrido no clique
+749,0083,despacho para 716,cinco demais chamadores preservados
+1233,00AB 00C3,ano e ordinal de treinador por 604,preservado para 206 e 264

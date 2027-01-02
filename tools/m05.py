@@ -5,7 +5,7 @@ from . import h01,m01
 from .verificar import SHA,analisar,contar,exigir,resumo
 
 H=bytes.fromhex
-FINAL='98c2967bc922e84c5294018d55811589f3e7c8b378502a128d21f600c2b92f7a'
+FINAL='c5a470ef38073121ba2b76c524f0234ea6fea8facf3050984f019a212ba269dd'
 PLANO=dict(versao=20,id='PT-M05-lab',build=52395,original=SHA,resultado=FINAL)
 
 
@@ -27,8 +27,8 @@ def codigo():
     player=H('02')+field(541)
     info=player+field(737)
     index=H('02')+field(540)
-    loaded=info+field(718)
-    day=info+field(717)
+    loaded=info+H("6fc0020006")
+    day=info+H("6fbe020006")
     # Conferir a seleção e os dois marcadores antes de usar os deslocamentos.
     def identity():
         return (guard(index+ld(4))+guard(ld(4)+H('28ee020006'),0x37)
@@ -37,9 +37,8 @@ def codigo():
                 +guard(read(256)+ld(3)))
     def date(year):
         return guard(read(308,True)+ld(9))+guard(read(310,True)+ld(year))
-    b=guard(H('02')+field(542),0x2c)+guard(player+field(744),0x2c)
-    b+=guard(info+field(724),0x2c)
-    b+=player+field(729)+st(0)+index+st(4)+player+field(734)+st(3)
+    b=guard(H('02')+field(542),0x2c)
+    b+=player+H("6fd1020006")+st(0)+index+st(4)+player+H("6fd3020006")+st(3)
     b+=guard(ld(0)+num(65536),0x2f)+guard(ld(0)+num(0x7ffffc00),0x31)
     b+=guard(ld(0)+H('195f'),0x2c)+guard(ld(3)+H('16'),0x30)
     b+=guard(info+field(703)+ld(0))+loaded+st(6)+day+st(9)
@@ -49,7 +48,7 @@ def codigo():
     b+=H('120b')+ld(6)+H('1205287e02000a1205287f02000a282501000a')
     b+=guard(H('120b287601000a1759')+ld(9))
     b+=identity()+date(6)+ld(6)+ld(10)+H('33012a')
-    b+=identity()+guard(player+field(729)+ld(0))+guard(loaded+ld(6))+date(6)
+    b+=identity()+guard(player+H("6fd1020006")+ld(0))+guard(loaded+ld(6))+date(6)
     b+=guard(ld(0)+num(310)+H('58')+ld(10)+H('68285c02000618'))
     b+=identity()+date(10)
     b+=info+ld(10)+H('686fc10200062a')

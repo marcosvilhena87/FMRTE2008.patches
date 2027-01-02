@@ -88,8 +88,8 @@ public static class M05Test {
                         case 6:Set(panel,540,-1);break;
                         case 7:Set(panel,540,4);break;
                         case 8:Set(panel,542,1);break;
-                        case 9:Set(player,744,1);break;
-                        case 10:Set(info,724,1);break;
+                        case 9:Set(player,744,1);Set(player,729,o+292);break;
+                        case 10:Set(info,724,1);Set(info,703,o+292);break;
                         case 11:Set(info,703,o+4);break;
                         case 12:picker.Value=new DateTime(1979,2,1);break;
                         case 13:Short(310,1979);break;
