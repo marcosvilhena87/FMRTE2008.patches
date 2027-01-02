@@ -4,7 +4,7 @@ from .a054 import campo, inc
 from .a057_lab import replica as anterior
 from .verificar import analisar, contar, exigir, resumo, SHA
 
-FINAL = "aa4f3cf314804e2c7543d41c305c847b84438896257a718803666ca1ff46063b"
+FINAL = "f3e805006737bc06f98815068bd2dfa8c910479fbb8b454a1a9d3789e7ffa430"
 PLANO = dict(versao=10, id="PT-A06-peso-lab", original=SHA, resultado=FINAL)
 # BOOL falso invalida inclusive contagem integral. Em sucesso devolver
 # o número de bytes, que o chamador deve comparar com a largura exata.
@@ -46,8 +46,10 @@ def replica(original):
     # Não há caminho para os blocos clínicos, identidade ou contratos.
     salvar = h('02')+addr+h('0a 06 02')+peso+h('285c020006 18')
     conferir = h('06 2856020006 02')+peso
-    instalar(749,salvar+bytes([0x33,len(conferir)+3])+conferir+
-             h('3301 2a')+erro[:-1]+b'\x7a')
+    # Na réplica, 870 registra o endereço do último peso confirmado.
+    confirmar = h('06')+campo(128,870)+h('2a')
+    instalar(749,salvar+bytes([0x33,len(conferir)+2+len(confirmar)])+
+             conferir+bytes([0x33,len(confirmar)])+confirmar+erro)
 
     # A validação global e os redirecionamentos são da v9. Aqui só peso
     # (opção 14) está autorizado. Comparar com a ficha privada do destino.
