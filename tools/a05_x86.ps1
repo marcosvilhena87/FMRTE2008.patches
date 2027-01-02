@@ -8,7 +8,7 @@ Push-Location (Split-Path $PSScriptRoot)
 try {
     $lab = Join-Path $dir 'a05.lab'
     $rest = Join-Path $dir 'original.rest'
-    $plan = 'patches/PT-A05-lab.json'
+    $plan = 'patches/PT-A05.2-lab.json'
     python -m tools.patches aplicar $Original $plan $lab
     if ($LASTEXITCODE) {throw 'Aplicação falhou'}
     python -m tools.patches reverter $lab $plan $rest
@@ -16,7 +16,7 @@ try {
     foreach ($file in @($Original,$lab,$rest)) {
         $hash = (Get-FileHash -LiteralPath $file).Hash
         $expected = 'E7BA25394EB1F69FC73814A4CBE198A45A5681670F7472A07D9BA9F2A0B3FB07'
-        if ($file -eq $lab) {$expected = '854ABA4F34F111A3AB3BC52F7501C7B5F359336CA55EEB33A49B7F3282262D7E'}
+        if ($file -eq $lab) {$expected = '39BA85B58E3DFCF9823BDD7E6302F7863EF29C5CBD12B1A7E8320297B2503D77'}
         if ($hash -ne $expected) {throw 'Hash divergente'}
         $asm = [Reflection.Assembly]::Load([IO.File]::ReadAllBytes($file))
         $method = $asm.ManifestModule.ResolveMethod(0x0600043D)
@@ -26,6 +26,13 @@ try {
         if ($method.MethodHandle.GetFunctionPointer() -eq [IntPtr]::Zero) {throw 'JIT sem ponteiro'}
         Write-Output "JIT_OK RID=1085 x86 CLR=$([Environment]::Version) SHA256=$hash"
     }
+    $fixture = Join-Path $dir 'replica.lab'
+    python -c "from pathlib import Path;import sys;from tools.a052 import montar;Path(sys.argv[2]).write_bytes(montar(Path(sys.argv[1]).read_bytes(),True))" $Original $fixture
+    if ($LASTEXITCODE) {throw 'Replica'}
+    $bytes = [IO.File]::ReadAllBytes($fixture)
+    if ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($bytes)).Replace('-','') -ne '758F41AB13B99EFE6DAB60142F6F3DC7B948D5BEE6E28B1F511C43810D3A6CDF') {throw 'Hash da replica'}
+    Add-Type -Path (Join-Path $PSScriptRoot 'a052_x86.cs') -ReferencedAssemblies System.Windows.Forms,System.Drawing,System
+    [Auditoria052]::Run($bytes)
 } finally {
     Pop-Location
     Remove-Item -LiteralPath $dir -Recurse -Force
