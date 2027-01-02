@@ -68,7 +68,7 @@ def ciclo(ler,envio,rel):
     rel['dupla_leitura_final']=True
 
 
-def executar(pid,rel):
+def executar(pid,rel,*,operacao=None):
     from ctypes import wintypes as W
     k=C.WinDLL('kernel32',use_last_error=True)
     abrir=k.OpenProcess
@@ -93,7 +93,7 @@ def executar(pid,rel):
                 return bool(ok),n.value
             anterior=signal.signal(signal.SIGINT,signal.SIG_IGN)
             try:
-                ciclo(ler,enviar,rel)
+                (operacao or ciclo)(ler,enviar,rel)
             finally:
                 signal.signal(signal.SIGINT,anterior)
     finally:

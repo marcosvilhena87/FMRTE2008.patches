@@ -19,7 +19,7 @@ def resumo(path):
 
 
 def duplicar(origem, *, fase="02135"):
-    exigir(fase in ("02135","02136"),"Fase inválida")
+    exigir(fase in ("02135","02136","0214"),"Fase inválida")
     exigir(origem.is_file() and origem.suffix.lower()=='.fm' and origem.stat().st_size>0,
            'Selecione um arquivo .fm não vazio')
     destino=origem.with_name('A06-'+fase+'-'+uuid.uuid4().hex[:12]+'.fm')
