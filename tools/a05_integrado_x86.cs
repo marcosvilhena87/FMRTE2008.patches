@@ -8,16 +8,29 @@ public static partial class Auditoria052 {
             foreach(int k in keys)
                 list.Items.Add(Activator.CreateInstance(mod.ResolveType(0x1b000004),new object[]{k,"D"+k}));
             for(int i=0;i<15;i++)options.Items.Add(i.ToString(),(mask&(1<<i))!=0);
-            bool failed=false;
-            try {mod.ResolveMethod(0x0600043d).Invoke(panel,new object[]{null,EventArgs.Empty});}
+            bool failed=false;var snapshot=new System.Collections.ArrayList();
+            try {mod.ResolveMethod(0x0600043d).Invoke(panel,new object[]{snapshot,EventArgs.Empty});}
             catch(TargetInvocationException ex){
                 if(!(ex.InnerException is InvalidOperationException))throw;
                 failed=true;
                 if(veto)Check(ex.InnerException.Message==mod.ResolveString(0x70009532));
-                if(fail!=0)Check(ex.InnerException.TargetSite.DeclaringType==mod.ResolveMethod(0x06000585).DeclaringType);
+                if(fail!=0){
+                    Console.WriteLine("A034 caught "+ex.InnerException.TargetSite);
+                    Check(ex.InnerException.StackTrace.Contains("WriteProcessMemory"));
+                }
             }
             Console.WriteLine("A034 mask="+mask+" fail="+fail+" writes="+Read(1272)+" expected="+expected);
             Check(failed==(veto || fail!=0) && Read(1272)==expected);
+            if(!failed){
+                object[] batch=(object[])snapshot[0];
+                Check(batch.Length==3 && batch[0]!=src && Get(batch[0],743)==Get(batch[2],743));
+                foreach(int f in new[]{739,740}){
+                    Check((Get(batch[0],f)==null)==(expected==226));
+                    Check(Get(batch[1],f)!=null && Get(batch[2],f)!=null);
+                    Check(Get(batch[1],f)!=Get(batch[2],f) && Get(batch[1],f)!=Get(src,f) && Get(batch[2],f)!=Get(src,f));
+                }
+                for(int i=1;i<=2;i++)Check(Convert.ToInt32(Get(batch[i],729))==keys[i-1]);
+            }else Check(snapshot.Count==0);
             Check(Get(panel,1068)==src && Get(src,739)==full && Get(src,740)==loan && Get(src,743)==rel);
             Check(Convert.ToInt32(Get(src,729))==10 && Convert.ToInt32(Get(src,734))==10);
         }
@@ -26,8 +39,8 @@ public static partial class Auditoria052 {
         SelectImage(pilot,"d64018b1914c9a465730d22fe14e7cea9f3b6b3be5185ab4415cff4d4b0a573f");
         using(var self=System.Diagnostics.Process.GetCurrentProcess()){
             foreach(bool control in new[]{false,true}){
-                if(control)SelectImage(mutant,"242321b822464b7c659f1a91b9cac3d72e1732dc34bddf3b0c9db026cb52532c");
-                else SelectImage(fixture,"1f2a1f2b45ff426b8a94cd302ff01feb6d587506f8a1529a8e22684a5bc17bbc");
+                if(control)SelectImage(mutant,"c651e00c64b5be9fbe6d3e7a68444a697a1851ce2ca83c1d46ecc7faf9517efe");
+                else SelectImage(fixture,"5030c0b2f46f8c4bb4dfec32d2c5ee4b5fa658c47715b292c0ce0eb85d7a0e02");
                 Put(null,667,self);
                 mod.ResolveMethod(0x060002ef).Invoke(null,new object[]{64});
                 Put(null,764,100);Put(null,868,32);Put(null,869,20);

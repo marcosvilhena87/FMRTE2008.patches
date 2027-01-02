@@ -19,8 +19,9 @@ def replica(original,mutante=False):
     _,labels=a057.codigo(old)
     # Remover somente as mensagens modais e propagar a falha ao teste.
     i,j,k=(p+labels[x] for x in ('sucesso','catch','fim'))
-    out[i:j-2]=bytes(j-i-2)
-    out[j:k-2]=b'\x7a'+bytes(k-j-3)
+    # Entregar V11 ao observador ArrayList recebido como sender.
+    out[i:j-2]=H('03744a000001110b6fcd01000a26').ljust(j-i-2,b'\0')
+    out[j:k-2]=H('26fe1a')+bytes(k-j-5)
     if mutante:
         clear=H('09147de302000409147de4020004')
         x=out.index(clear,p,i)
