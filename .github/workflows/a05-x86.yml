@@ -1,0 +1,24 @@
+name: PT-A05 CLR x86
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/a05*', 'tools/patches.py', '.github/workflows/a05-x86.yml', 'tests/test_a05*']
+permissions:
+  contents: read
+jobs:
+  jit:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - shell: powershell
+        run: |
+          $env:FMRTE_EXE = Join-Path $env:RUNNER_TEMP 'FMRTE.exe'
+          Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/marcosvilhena87/FMRTE2008/b6a362945dae0c4b5df806b382c176ea8c37f2fa/FMRTE.exe' -OutFile $env:FMRTE_EXE
+          python -m unittest discover -s tests -v
+          if ($LASTEXITCODE) {throw 'Testes'}
+          & "$env:windir\SysWOW64\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -File tools/a05_x86.ps1 -Original $env:FMRTE_EXE
+          if ($LASTEXITCODE) {throw 'JIT'}
