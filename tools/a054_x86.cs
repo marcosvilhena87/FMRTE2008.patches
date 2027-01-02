@@ -91,7 +91,7 @@ public static partial class Auditoria052 {
             }
             if(fault==734)Put(items[5],734,99);
             bool stopped=false;
-            try {m.Invoke(panel,new object[]{items,EventArgs.Empty});}
+            try {m.Invoke(panel,new object[]{new System.Collections.ArrayList(items),EventArgs.Empty});}
             catch(System.Reflection.TargetInvocationException e) {
                 if(!(e.InnerException is System.InvalidOperationException) ||
                      e.InnerException.Message!=mod.ResolveString(0x70009532))throw;
@@ -123,7 +123,7 @@ public static partial class Auditoria052 {
         Batch(0,false);Batch(867,false);Batch(1376,false);
         SelectImage(control,"b0316a5bbd893a6e28fc0848e114cbea3a6ff2d635c97e4f8f11be976c67b8fc");
         Batch(0,true);
-        SelectImage(sequence,"764a8fea066deaa662dcdbde8e6ecbb278b0104113abbe4d3e0d2bea424bf085");
+        SelectImage(sequence,"3172b7a9c1011844dcfbc2467e7040286c317a07cd2180e99fec5cc26bf332c4");
         Sequence(0);Sequence(734);Sequence(867);Sequence(1376);
         System.Console.WriteLine("A054_CLR_X86_OK");
     }

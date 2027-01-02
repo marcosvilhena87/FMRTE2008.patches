@@ -38,7 +38,7 @@ class Privada(unittest.TestCase):
         s = sequencia(self.b)
         self.assertEqual(s[:p+30],self.lab[:p+30])
         self.assertEqual(s[p+86:],self.lab[p+86:])
-        self.assertEqual(resumo(s),'764a8fea066deaa662dcdbde8e6ecbb278b0104113abbe4d3e0d2bea424bf085')
+        self.assertEqual(resumo(s),'3172b7a9c1011844dcfbc2467e7040286c317a07cd2180e99fec5cc26bf332c4')
 
     def test_recusa(self):
         with self.assertRaises(ValueError):
