@@ -58,3 +58,23 @@ def controle(original):
     exigir(b[p:p+14].hex()=='09147de302000409147de4020004','Guarda contratual')
     b[p:p+14] = bytes(14)
     return bytes(b)
+
+
+def sequencia(original):
+    """Uma enumeração de três pares pré-validados em memória privada."""
+    c = {}
+    analisar(original,corpos=c)
+    pos = c[1085][0]
+    b = bytearray(replica(original))
+    # 1..3 são índices sintéticos. sender é Array[7] com destinos e cópias
+    # independentes da mesma ficha. Os vetos de seleção são testados à parte.
+    trecho = bytes.fromhex(
+        '790400001b 28fe00000a 0b '  # chave
+        '03 7442000001 25 07 6f1902000a 742f000002 0c '
+        '07 19 58 6f1902000a 742f000002 0d '
+        '02 7b2c040004 6fd3020006')
+    # Reutilizar de 0056 até o fim, incluindo a comparação do ID da cópia.
+    exigir(len(trecho)<=56 and b[pos+86:pos+92].hex()=='096fd3020006','Janela privada')
+    b[pos+30:pos+86] = trecho.ljust(56,b'\0')
+    contar(bytes(b[pos:pos+940]),Counter())
+    return bytes(b)

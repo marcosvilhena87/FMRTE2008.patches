@@ -46,10 +46,11 @@ try {
     $bytes = [IO.File]::ReadAllBytes($fixture)
     if ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($bytes)).Replace('-','') -ne '80DB40EFAED1085B948333A96D20B6ED291EE8A7BF0965BE655EE3A08F7C2B1D') {throw 'Hash v7'}
     [Auditoria052]::Run($bytes,$true)
+    $seq = Join-Path $dir 'sequencia.lab'
     $control = Join-Path $dir 'controle.lab'
-    python -c "from pathlib import Path;import sys;from tools.a054 import replica,controle;b=Path(sys.argv[1]).read_bytes();Path(sys.argv[2]).write_bytes(replica(b));Path(sys.argv[3]).write_bytes(controle(b))" $Original $fixture $control
+    python -c "from pathlib import Path;import sys;from tools.a054 import replica,controle,sequencia;b=Path(sys.argv[1]).read_bytes();Path(sys.argv[2]).write_bytes(replica(b));Path(sys.argv[3]).write_bytes(controle(b));Path(sys.argv[4]).write_bytes(sequencia(b))" $Original $fixture $control $seq
     if ($LASTEXITCODE) {throw 'Replica 054'}
-    [Auditoria052]::Run054([IO.File]::ReadAllBytes($fixture),[IO.File]::ReadAllBytes($control))
+    [Auditoria052]::Run054([IO.File]::ReadAllBytes($fixture),[IO.File]::ReadAllBytes($control),[IO.File]::ReadAllBytes($seq))
 } finally {
     Pop-Location
     Remove-Item -LiteralPath $dir -Recurse -Force
