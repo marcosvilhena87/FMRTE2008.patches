@@ -120,3 +120,7 @@ O pré-ensaio da 02.13.5 registrou arquivos iguais e zero envios ao jogo. Os 200
 ### Fase 02.13.6 · Escrita experimental em cópia descartável
 
 O [procedimento](docs/fase02-13-6.md) altera o peso em memória e tenta restaurá-lo imediatamente. Use **somente a nova cópia descartável**, nunca salve e encerre a partida ao final. O relatório do operador confirmou o ciclo 72 → 85 → 72 kg na build 52395 e a restauração dos 27.637 bytes monitorados. Persistência após reabertura ainda não testada.
+
+### Fase 02.14 · Persistência em três sessões
+
+O [roteiro](docs/fase02-14.md) exige duas operações de Salvar como na interface do FM e duas reaberturas. O [preparador](tools/a0514.ps1) deve ser iniciado com o FM fechado. Esta fase altera memória em cópias descartáveis. A homologação real permanece pendente.

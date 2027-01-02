@@ -49,3 +49,6 @@ caso,escopo,entrada,criterio,estado
 47,leitura,Cópia descartável 02.13.5,Conferir SHA-256 e referência do par com zero envios,aprovado em leitura com 200 campos coincidentes e zero envios
 48,partida descartável,Dorinel 2882 na 52395,Dois envios de dois bytes e sequência 72 85 85 72,aprovado com sucesso nativo nos dois envios
 49,partida descartável,Estado protegido,Conferir imagem esperada e dupla leitura final sem salvar,aprovado com 27637 bytes restaurados e arquivos iguais
+50,persistência,Dorinel em nova cópia,Salvar 85 kg em arquivo separado e confirmar na reabertura,pendente na partida
+51,persistência,Reversão de Dorinel,Salvar 72 kg em outro arquivo e confirmar em sessão somente leitura,pendente na partida
+52,persistência,Proteção entre sessões,Comparar origem e 99 campos e vínculos e projeções clínicas,pendente na partida
