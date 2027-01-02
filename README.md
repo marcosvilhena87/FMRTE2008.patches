@@ -108,3 +108,5 @@ A [auditoria do peso](docs/fase02-13-3.md) cobre alterações na origem e no des
 ### Fase 02.13.4 · Compensação pelos RIDs originais
 
 O [ensaio de recuperação](docs/fase02-13-4.md) usa 604 e 598 intactos em um vetor privado no CLR x86. O [pré-ensaio na 52395](tools/a05134.ps1) lê a partida e testa os efeitos em cópias Python. A gravação no jogo continua bloqueada.
+
+A coleta 02.13.4 confirmou concordância dos 200 campos com a 02.13.1 e registrou uma alteração e duas restaurações em cópias. Não houve envio ao FM.

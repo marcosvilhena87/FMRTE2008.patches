@@ -42,4 +42,4 @@ caso,escopo,entrada,criterio,estado
 40,réplica,Conflito tardio ou reparo falho,Bloquear sem declarar recuperação indevida,aprovado sem garantia de restauração em conflito
 41,CLR x86,RIDs 604 e 598 originais,Compensar na memória do próprio teste e conferir os blocos,1585 bytes conferidos no controle
 42,CLR x86,Falhas na compensação,Recusar contagem incoerente e verificação incerta ou conflitante,simulação no hospedeiro
-43,leitura,Coleta 02.13.4,Reproduzir três operações em cópias de duas leituras idênticas,pendente na partida
+43,leitura,Coleta 02.13.4,Reproduzir três operações em cópias de duas leituras idênticas,concluído em cópias com zero envios ao FM
