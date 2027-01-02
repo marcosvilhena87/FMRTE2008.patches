@@ -148,3 +148,7 @@ O [piloto integrado](docs/fase03-3.md) incorpora M01 e M02 e verifica a contagem
 ### Fase 03.4 · Isolamento contratual no Clone Center
 
 O [PT-M03-A05-lab v17](docs/fase03-4.md) acrescenta ao M03 somente o clique do RID 1085. A cópia de trabalho recebe Relations do destino e deixa de encaminhar FULL e LOAN. A edição contratual fora da clonagem conserva seus gravadores. Uso exclusivo em laboratório. H02, P02 e o controle das demais gravações continuam pendentes.
+
+### Fase 03.5 · H02 na build 52395
+
+O [piloto v18](docs/fase03-5.md) distingue PLAYER de PERSON antes do acesso clínico. O salvamento híbrido permanece bloqueado e o jogador comum não envia contagens clínicas nem a referência de sobrenome por 749. Os comparandos de H01 continuam pendentes. Uso exclusivo em laboratório.
