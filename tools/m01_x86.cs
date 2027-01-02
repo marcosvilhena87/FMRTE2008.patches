@@ -35,6 +35,39 @@ public static class M01Test {
         Assert(total==21 && finallyCount==4,"routes");
         Console.WriteLine("M01 callers="+total+" finally="+finallyCount+" close_in_finally=0");
     }
+    static void Denied(string[] rows,Process idle,object reader) {
+        Field(667).SetValue(null,idle);
+        Field(1494).SetValue(reader,idle);
+        int failed=0;
+        for(int i=1;i<rows.Length;i++) {
+            string[] row=rows[i].Split(',');
+            int id=int.Parse(row[0]);
+            MethodInfo method=Method(id);
+            object instance=null;
+            if(!method.IsStatic) {
+                instance=System.Runtime.Serialization.FormatterServices.GetUninitializedObject(method.DeclaringType);
+                GC.SuppressFinalize(instance);
+            }
+            if(row[1]!="local")Field(int.Parse(row[1].Substring(6))).SetValue(instance,reader);
+            object[] args=new object[method.GetParameters().Length];
+            if(id>=1344 && id<=1374) {
+                if(id==1344 || id==1372)args[0]=(short)1;
+                else if(id==1347 || id==1348 || id==1374)args[0]=(long)1;
+                else args[0]=1;
+            }
+            try {method.Invoke(instance,args);}
+            catch(TargetInvocationException e) {
+                if(!(e.InnerException is InvalidOperationException) ||
+                   !e.InnerException.StackTrace.Contains("OpenProcess"))throw;
+                Assert(Handle(reader)==IntPtr.Zero,"retained");
+                failed++;
+                continue;
+            }
+            throw new Exception("M01 reached consumer "+id);
+        }
+        Assert(failed==21,"denied consumers");
+        Console.WriteLine("M01_DENIED callers="+failed);
+    }
     public static void Run(byte[] original,byte[] pilot,string[] rows) {
         Assert(IntPtr.Size==4,"x86");
         using(var self=Process.GetCurrentProcess())
@@ -54,6 +87,7 @@ public static class M01Test {
                 Assert(Handle(reader)==IntPtr.Zero,"denied");
                 if(patch) {
                     stop();
+                    Denied(rows,idle,reader);
                     Field(1495).SetValue(reader,new IntPtr(-1));
                     Reject(start,typeof(InvalidOperationException));
                     Reject(stop,typeof(Exception));
