@@ -107,4 +107,47 @@ public static partial class H02Test {
             }finally{Marshal.FreeHGlobal(buf);}
         }
     }
+    public static void Click01(byte[] image){
+        using(var self=Process.GetCurrentProcess())
+        using(var list=new System.Windows.Forms.ListBox())
+        using(var options=new System.Windows.Forms.CheckedListBox()){
+            Init01(image,self);
+            IntPtr mem=Marshal.AllocHGlobal(8192);
+            try{
+                int table=mem.ToInt32();
+                Check(table>66000 && table<0x7fffc000,"table");
+                Set(null,745,table);
+                M(751).Invoke(null,new object[]{4});
+                byte[][] refs=new byte[3][];
+                object panel=FormatterServices.GetUninitializedObject(M(1085).DeclaringType);
+                GC.SuppressFinalize(panel);
+                F(1072).SetValue(panel,list);F(1077).SetValue(panel,options);
+                Set(panel,1067,1);
+                for(int i=0;i<15;i++)options.Items.Add(i.ToString(),false);
+                for(int i=0;i<3;i++){
+                    buf=IntPtr.Add(mem,2048*(i+1));o=buf.ToInt32();b=o+1024;s=o+1536;
+                    object a=State01(0,3-i);
+                    W(table+4*(i+1),o);
+                    W(o+280,101+i);W(o+288,201+i);W(o+316,301+i);
+                    if(i==0){Set(a,734,o);F(1068).SetValue(panel,a);}
+                    else list.Items.Add(Activator.CreateInstance(mod.ResolveType(0x1b000004),new object[]{i+1,"D"+i}));
+                    refs[i]=Snapshot();
+                }
+                Action run=delegate{M(1085).Invoke(panel,new object[]{null,EventArgs.Empty});};
+                int last=o;
+                W(last+1024+20,128);
+                try{run();throw new Exception("accepted invalid batch");}
+                catch(TargetInvocationException e){if(!(e.InnerException is InvalidOperationException))throw;}
+                W(last+1024+20,0);
+                for(int i=0;i<3;i++){buf=IntPtr.Add(mem,2048*(i+1));Same(refs[i]);}
+                run();run();
+                for(int i=0;i<3;i++){
+                    buf=IntPtr.Add(mem,2048*(i+1));
+                    foreach(int off in new[]{280,288,316})Array.Copy(refs[0],off,refs[i],off,4);
+                    Same(refs[i]);
+                }
+                Console.WriteLine("H01_CLICK destinations=2 repeats=2 invalid_batch=1");
+            }finally{Marshal.FreeHGlobal(mem);}
+        }
+    }
 }
