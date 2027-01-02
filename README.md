@@ -136,3 +136,7 @@ O [roteiro](docs/fase02-14.md) exige duas operações de Salvar como na interfac
 ### Fase 03.1 · PT-M01 experimental
 
 A [auditoria de abertura e fechamento](docs/fase03-1.md) cobre os [21 consumidores](matriz/m01.csv). O piloto afeta apenas os RIDs 1409 e 1410 e permanece restrito ao laboratório. O fechamento em caso de exceção nos consumidores e a integração à interface estão pendentes.
+
+### Fase 03.2 · PT-M02 experimental
+
+O [piloto de leitura](docs/fase03-2.md) incorpora M01, valida o retorno e a quantidade de bytes e protege o fechamento nos [16 leitores](matriz/m02.csv). Os cinco gravadores e a interface continuam pendentes. Uso exclusivo em laboratório.
