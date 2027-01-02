@@ -76,3 +76,7 @@ O [ensaio PT-A06-peso-lab](docs/fase02-8.md) restringe 749 ao peso em um banco s
 ### Fase 02.9 · Auditoria dos seis chamadores
 
 A [v11 de laboratório](docs/fase02-9.md) mantém o RID 749 original e separa a seleção da clonagem. O hospedeiro testa dois perfis injetados, as 15 exclusões e falhas de leitura. A build 52395 permanece bloqueada para gravação.
+
+### Fase 02.10 · Perfil automático na réplica 52395
+
+A [v12](docs/fase02-10.md) classifica jogador e jogador-técnico por dois marcadores e confere ID e peso em releitura. O leitor offline aceita duas capturas binárias da mesma raiz. A classificação na interface e a gravação em partida permanecem pendentes.

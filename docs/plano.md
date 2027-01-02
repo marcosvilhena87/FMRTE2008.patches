@@ -101,3 +101,7 @@ A [réplica de peso](fase02-8.md) valida um campo de dois bytes. As próximas ve
 ### Fase 02.9 · Isolamento e leitura
 
 A [auditoria da v10](fase02-9.md) identifica o impacto global de alterar 749. A v11 separa a política no hospedeiro. Permanecem pendentes a identificação automática do tipo, as leituras reais verificadas, a integração da seleção com a interface e a validação dos cinco fluxos externos.
+
+### Fase 02.10 · Identificação e leituras
+
+A [v12](fase02-10.md) elimina a injeção do tipo na carga sintética e testa leituras incompletas. A etapa de integração precisa unir a detecção à política seletiva sem pressupor que a réplica mínima já carrega todos os grupos. Validar a origem do vetor, o tipo na interface, o ciclo dos handles e os cinco fluxos externos antes de liberar a gravação.

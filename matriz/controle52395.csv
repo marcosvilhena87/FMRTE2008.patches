@@ -14,3 +14,6 @@ caso,escopo,entrada,criterio,estado
 12,réplica,Leitura incompleta,Rejeitar falso e contagem divergente em quatro momentos,aprovado no hospedeiro v11
 13,réplica,Exclusões por perfil,Conferir 34 máscaras para cada perfil e proteger clínica e vínculos,aprovado em banco sintético v11
 14,interface,Detecção de jogador-técnico,Resolver o perfil real sem injeção e validar os cinco fluxos externos,pendente
+15,réplica,Classificação por marcadores,Identificar automaticamente as quatro fichas nas 16 combinações,aprovado na v12
+16,réplica,Leituras e releituras,Recusar falha e contagem divergente antes de entregar o lote,aprovado na v12
+17,offline,Capturas de O,Comparar perfil e ID e peso em dois registros,aprovado em amostras sintéticas
