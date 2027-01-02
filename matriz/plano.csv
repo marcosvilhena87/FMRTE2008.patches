@@ -1,5 +1,5 @@
 id,fila,gravidade,natureza,decisão,causa,dependências,estado_origem,teste_de_aceitação
-A05,P0,crítica,divergência,Investigar,Referências contratuais continuam ligadas à origem,,triagem,Contrato e empréstimo da origem devem permanecer idênticos após clonar para dois destinos.
+A05,P0,crítica,divergência,Piloto offline,Referências contratuais continuam ligadas à origem,,triagem,Contrato e empréstimo da origem devem permanecer idênticos após clonar para dois destinos.
 H02,P0,crítica,risco,Investigar,P+48 é usado para sobrenome e raiz clínica,A06 H01,implementado,Identificar o tipo real e demonstrar que a guarda permite atingir a referência ambígua antes de alterar a rotina clínica.
 P02,P0,crítica,divergência,Investigar,749 usa offsets de jogador comum sobre PERSON,M05,implementado,"Nome, sobrenome, nome comum e país devem voltar pelos mesmos campos no híbrido sem tocar na área vizinha."
 M01,P0,alta,risco,Sistêmico,1409 guarda o handle sem validar,,triagem,Uma abertura negada deve impedir operações e não tornar a sessão disponível.

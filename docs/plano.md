@@ -12,7 +12,8 @@ Dos 82 itens, 23 são divergências, 46 riscos e 13 limitações. A fila herdada
 |---|---:|---|
 | Manter | 1 | Preservar PT-P07 e repetir a regressão se outro candidato tocar a gravação. |
 | Local | 12 | Reproduzir e provar que a alteração cabe em uma rotina ou recurso isolado. |
-| Investigar | 37 | Resolver dúvida de layout, semântica ou alcance antes de propor escrita. |
+| Piloto offline | 1 | Validar A05 em ambiente isolado antes da homologação. |
+| Investigar | 36 | Resolver dúvida de layout, semântica ou alcance antes de propor escrita. |
 | Sistêmico | 20 | Exigir proposta separada se não houver correção local que preserve os consumidores. |
 | Adiar | 12 | Reabrir com uso demonstrado, requisito explícito ou prejuízo reproduzível. |
 
@@ -64,3 +65,7 @@ Cada linha representa uma proposta independente. Ensaios de interface podem avan
 4. Em Windows, usar partidas descartáveis equivalentes. Conferir primeira gravação, repetição, vizinhos, recarga e reabertura. Para alterações só de interface, conferir ausência de escrita. Uma segunda gravação pode mascarar a inversão de P07.
 5. Publicar apenas manifesto, teste, ficha curta e resultado por build. Validar 52395 primeiro. Repetir separadamente em 44497, 48774 e 52512. Uma combinação com P07 requer manifesto próprio sobre o original, revisão de conflitos e regressão conjunta.
 6. Se houver divergência, interromper, restaurar o executável conforme o [README](../README.md) e descartar a partida de teste. O backup do executável não recupera dados gravados pelo jogo.
+
+## Atualização da Fase 02
+
+A05 passou da investigação inicial ao [piloto offline](fase02.md). A classificação de origem permanece histórica. A liberação depende de teste CLR x86 e da preservação em partida. Manter A03, A04, A06 e M05 em avaliação independente.

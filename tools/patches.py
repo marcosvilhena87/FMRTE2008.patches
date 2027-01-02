@@ -68,17 +68,9 @@ def validar_cil(a, b, campos):
 
 
 def preparar(dados, plano):
-    if isinstance(plano, dict) and plano.get("versao") == 4:
-        from .m05_lab import preparar_lab
-        return preparar_lab(dados, plano)
-    if isinstance(plano, dict) and plano.get("versao") == 3:
-        from .pt_clinica import preparar_clinica
-        return preparar_clinica(dados, plano)
-    if isinstance(plano, dict) and plano.get("versao") == 2:
-        from .pt_p02 import preparar_p02
-        corpos = {}
-        analisar(dados, corpos=corpos)
-        return preparar_p02(dados, plano, corpos)
+    if isinstance(plano, dict) and plano.get("versao") == 5:
+        from .a05 import preparar_a05
+        return preparar_a05(dados, plano)
     itens = ler_plano(plano)
     corpos, campos = {}, {}
     analisar(dados, corpos=corpos, campos=campos)
