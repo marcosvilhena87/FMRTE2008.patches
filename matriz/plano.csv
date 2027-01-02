@@ -1,0 +1,83 @@
+id,fila,gravidade,natureza,decisão,causa,dependências,estado_origem,teste_de_aceitação
+A05,P0,crítica,divergência,Investigar,Referências contratuais continuam ligadas à origem,,triagem,Contrato e empréstimo da origem devem permanecer idênticos após clonar para dois destinos.
+H02,P0,crítica,risco,Investigar,P+48 é usado para sobrenome e raiz clínica,A06 H01,implementado,Identificar o tipo real e demonstrar que a guarda permite atingir a referência ambígua antes de alterar a rotina clínica.
+P02,P0,crítica,divergência,Investigar,749 usa offsets de jogador comum sobre PERSON,M05,implementado,"Nome, sobrenome, nome comum e país devem voltar pelos mesmos campos no híbrido sem tocar na área vizinha."
+M01,P0,alta,risco,Sistêmico,1409 guarda o handle sem validar,,triagem,Uma abertura negada deve impedir operações e não tornar a sessão disponível.
+M02,P0,alta,risco,Sistêmico,1411 descarta sucesso e leitores numéricos aceitam vetor parcial,M01,triagem,Uma leitura curta deve ser distinguível de um zero lido integralmente.
+M05,P0,alta,risco,Sistêmico,Salvamento amplo sem comparação de alterações nem reversão global,M02 S06 A02 A05 H03,investigacao,Uma mudança isolada não deve sobrescrever dados mais recentes nem ocultar gravação parcial.
+H01,P0,alta,divergência,Investigar,Comparandos 16 bytes acima das duas tabelas nativas na 52395,,implementado,Demonstrar quais subtipos atravessam a guarda em cada imagem antes de mudar comparandos.
+M03,P0,alta,divergência,Sistêmico,1412 e 1413 descartam o sucesso nativo e 262 locais descartam a contagem,M01,triagem,Nenhum consumidor deve relatar sucesso para transferência incompleta ou com retorno negativo.
+A02,P1,alta,risco,Sistêmico,Ações não repetem todas as guardas de nulo da grade,B03,triagem,Uma entrada ausente não deve interromper silenciosamente uma operação após modificar apenas parte do elenco.
+H03,P1,alta,divergência,Local,Desmarcar zera contagem e remarcar não restaura valor,,triagem,Desmarcar e remarcar sem confirmar deve preservar a contagem anterior.
+S06,P1,alta,risco,Sistêmico,Recarga não invalida todos os índices nem a página antiga,,triagem,Uma recarga não deve permitir consulta ou gravação com identidades da sessão anterior.
+A03,P1,alta,risco,Local,Seleção aceita índice −1 e não veta origem explicitamente,,triagem,Seleção vazia ou da própria origem deve deixar todos os destinos intactos.
+A04,P1,alta,risco,Sistêmico,currentP reaproveitado entre operações no modelo,A03,triagem,O resultado da segunda clonagem deve independer das exclusões da primeira.
+K05,P1,alta,risco,Local,Parse alcança controles ocultos,,triagem,Dados ocultos não aplicáveis não devem bloquear a confirmação dos valores visíveis válidos.
+L02,P1,alta,risco,Investigar,Byte em S−4 usado como contagem sem verificar limite B+56,L01,triagem,Demonstrar o tamanho real da coleção e impedir interpretação de entradas além do limite válido.
+N01,P1,alta,risco,Investigar,Página de elenco instancia Club sobre referência Nation,,triagem,Demonstrar o subtipo do objeto e separar a navegação nacional do tratamento de clube.
+S05,P1,alta,risco,Sistêmico,Verificação entre threads desativada e despacho parcial,S02,triagem,Encerrar a janela com retorno pendente não deve acessar controles descartados ou fora da thread de interface.
+C01,P1,alta,divergência,Investigar,P−Q é 60 e a leitura assume ajuste de 52,,triagem,Identificar a base de cada uma das cinco palavras antes de aplicar qualquer ajuste comum.
+F02,P1,alta,risco,Sistêmico,Falha de serialização durante substituição,,triagem,Interrupção durante a substituição deve deixar ao menos uma configuração íntegra e recuperável.
+K01,P1,alta,divergência,Investigar,281 reaplica conversão de EUR e USD,K05,triagem,Uma edição em EUR ou USD deve equivaler a uma única conversão com arredondamento documentado.
+Q09,P1,alta,risco,Sistêmico,Três workers leem texto vivo e alteram a mesma lista sem geração,S05,triagem,Apenas resultados da consulta corrente devem permanecer selecionáveis ao inverter a ordem de conclusão.
+S03,P1,alta,risco,Sistêmico,Contador compartilhado sem geração e comparação após liberar mutex,,triagem,Uma conclusão antiga não deve incrementar o contador da nova carga.
+S09,P1,alta,risco,Sistêmico,Comparação posterior à liberação usa cópia potencialmente antiga,,triagem,A ordem de liberação do mutex não deve mudar a quantidade de notificações de conclusão.
+B04,P1,alta,divergência,Investigar,Percentual F+72 transferido como byte em campo nativo de quatro,,triagem,Confirmar a largura por build e preservar os bytes adjacentes ao percentual após recarga.
+B06,P1,alta,risco,Investigar,Reconstrução da máscara A+12 a partir dos controles,,triagem,Bits sem controle gráfico devem sobreviver à alteração de um único bit exposto.
+F01,P1,alta,risco,Sistêmico,68 ignora retorno do salvamento e 168 recarrega sem reler arquivo,F02 F03,triagem,Após falha o aviso deve corresponder ao arquivo efetivamente recarregado em novo processo.
+L03,P1,alta,divergência,Investigar,R+26 usa um byte em palavra nativa de dois,L02 L07,triagem,Gols marcados devem conservar o valor integral sem alterar gols sofridos ou a linha seguinte.
+L04,P1,alta,divergência,Investigar,R+28 usa um byte em palavra nativa de dois,L02 L07,triagem,Gols sofridos devem conservar o valor integral sem alterar gols marcados ou a linha seguinte.
+M04,P1,alta,risco,Sistêmico,Abertura e fechamento fora de proteção integral,,triagem,Cada abertura bem-sucedida deve ter um fechamento mesmo quando a operação é interrompida.
+N02,P1,alta,risco,Investigar,N+284 é tratado como endereço financeiro,N01,triagem,Comprovar o tipo do destino financeiro e distinguir simples consulta de modificação.
+N03,P1,alta,risco,Investigar,N+308 e byte de N+312 tratados como filiações,N01,triagem,Não interpretar vetores de filiações sem confirmar a estrutura nacional e o número de elementos.
+P06,P1,alta,divergência,Investigar,Divisão inteira seguida de multiplicação em 69 atributos,,triagem,A ida e volta sem edição deve preservar os 69 atributos inclusive valores não divisíveis pela escala.
+P07,P1,alta,divergência,Manter,845 inverte +48 e +49 em relação a 844,M05 A06,implementado,"MAE, MAC e MAD distintos devem manter a identidade após cada gravação, inclusive sem edição."
+P08,P1,alta,risco,Investigar,Duas cópias sobre mesma base e reenvio de oito bytes sem guarda local,M05,triagem,Alternar páginas não deve permitir que uma cópia antiga substitua os oito bytes mais recentes.
+P09,P1,alta,divergência,Investigar,Empacotamento gráfico representa apenas 48 bits de 64,,triagem,Os 16 bits sem representação gráfica devem sobreviver à edição dos demais.
+R02,P1,alta,risco,Investigar,Cancelamento após troca de categoria pode conservar referência antiga,R01,triagem,Cancelar mudança de categoria deve restaurar simultaneamente o tipo e a referência original.
+R03,P1,alta,risco,Investigar,Intensidade oculta ainda participa do envio,,triagem,Distinguir ocultação de remoção intencional antes de alterar a intensidade persistida.
+B03,P1,média,risco,Investigar,787 aceita apenas marcador de jogador,,triagem,Confirmar quais subtipos a grade aceita e como sinaliza referências não resolvidas.
+M06,P1,média,divergência,Sistêmico,131 mostra sucesso após retorno virtual inclusive implementação vazia,M03 M05,triagem,A mensagem de êxito exige uma operação efetiva e integralmente confirmada.
+L01,P2,alta,limitação,Investigar,Somente primeiro ponteiro de fase é seguido sem selecionar subtipo,,triagem,Confirmar a fase e o subtipo antes de interpretar linhas de campeonato.
+A06,P2,alta,limitação,Investigar,Exclusões controlam valores e não desativam gravadores,A04,confirmado,Separar reenvio de alteração efetiva e comparar os 15 grupos excluídos com o estado inicial.
+S02,P2,média,divergência,Sistêmico,132 inscreve conclusão antes e depois do sucesso sem remoção equivalente,,triagem,Cada tentativa deve produzir uma única conclusão mesmo após falha seguida de sucesso.
+F04,P2,média,risco,Local,Laço de seleção não examina última posição física,,triagem,O último idioma válido deve ser selecionável independentemente da ordem física.
+A01,P2,média,divergência,Investigar,Grade percorre N e botões param em N−1,,triagem,Processar o último jogador válido exatamente uma vez sem incluir sentinela.
+F03,P2,média,risco,Local,Moeda muda antes de validar idioma e cancelar não reverte tentativa interrompida,F04,triagem,Cancelar após validação incompleta deve restaurar idioma e moeda juntos.
+Q01,P2,média,risco,Investigar,Laços terminam antes do último elemento,,triagem,Distinguir sentinela de registro real em cada coleção antes de modificar limites.
+Q11,P2,média,risco,Sistêmico,Liberação do mutex sem finally,,triagem,Uma exceção não deve impedir a conclusão seguinte de adquirir e liberar o mutex.
+R01,P2,média,limitação,Investigar,Coleção descartada a partir de 200 e edição sem redimensionamento,,triagem,Confirmar o limite válido e preservar relações além da faixa exibida sem redimensionar por hipótese.
+B01,P2,média,risco,Investigar,1002 devolve primeiro vínculo sem verificar tipo da equipe,,triagem,Trocar a ordem dos vínculos não deve mudar a equipe principal selecionada.
+B05,P2,média,limitação,Adiar,Gasto salarial F+192 atualizado só no objeto,,triagem,Distinguir valor calculado pelo jogo de valor editável antes de propor persistência.
+C02,P2,média,limitação,Investigar,1233 omite cinco palavras técnicas apesar das mudanças em currentS,C01,triagem,Determinar se existe destino próprio das cinco palavras técnicas e preservar o papel de jogador.
+K02,P2,média,limitação,Investigar,Offset +76 inicializado sem transferência em 356 ou 357,K01,triagem,Confirmar o campo de bônus com alteração isolada e controle positivo sem presumir que +76 seja o destino.
+K03,P2,média,risco,Investigar,Identificador 22335388 fixo,,triagem,Distinguir marcador de tipo de identificador incidental em todas as imagens disponíveis.
+K04,P2,média,limitação,Investigar,Loan permanece nulo no caminho híbrido,,triagem,Confirmar existência de empréstimo válido no híbrido antes de estender o carregamento.
+L05,P2,média,risco,Investigar,Byte sem sinal no editor e extensão com sinal em DC2237,,triagem,Verificar o domínio real das vitórias e o sinal no consumidor antes de redefinir a faixa.
+M07,P2,média,risco,Sistêmico,594 e 596 não fixam tamanho máximo local,,triagem,Demonstrar limite seguro do leitor ativo e manter separado o método sem consumidor identificado.
+P01,P2,média,limitação,Adiar,infoOnly ignorado no caminho de carga,,triagem,Localizar um chamador que dependa de infoOnly antes de introduzir caminho alternativo.
+P03,P2,média,divergência,Investigar,Leitura preliminar em P+256 antes de P+20,,triagem,Verificar se a leitura preliminar pode falhar mesmo quando a identidade final é válida.
+P04,P2,média,divergência,Investigar,Validação individual limita a 20 e ação coletiva envia 100,A01,triagem,Determinar a escala canônica da moral com leitura independente depois das duas rotas.
+P05,P2,média,limitação,Investigar,Mudanças temporárias de CA e PA sem 716 e base técnica no híbrido,,triagem,Separar prévia temporária de edição confirmada e verificar ambas as funções do híbrido.
+P11,P2,média,risco,Investigar,Duração e fallback de calendário local,,triagem,A idade deve usar a data da partida ou indicar indisponibilidade sem depender do relógio local.
+Q02,P2,média,limitação,Adiar,169 não consulta Persons diretamente,,triagem,Verificar se o atalho exige cobertura de Persons além da busca explícita.
+Q03,P2,média,risco,Local,594 encerra UTF-16 por zeros adjacentes sem exigir alinhamento,,triagem,Aceitar terminador apenas na fronteira de uma unidade UTF-16 em nomes válidos.
+Q04,P2,média,risco,Adiar,595 interpreta padrão sem escape enquanto Persons usa prefixo,,triagem,Estabelecer se o campo aceita expressões regulares e tratar padrões inválidos sem perder a consulta.
+Q05,P2,média,risco,Adiar,Termos vazios e repetidos no modelo de prefixos,,triagem,Termos repetidos ou vazios não devem duplicar resultados nem descartar nomes acentuados válidos.
+Q06,P2,média,risco,Adiar,Tipo −1 ainda admite caminho comum no modelo,,triagem,Demonstrar que a interface produz tipo negativo antes de alterar o tratamento comum.
+Q08,P2,média,risco,Local,1142 e 1143 aceitam índice −1 e 108 adiciona sem deduplicar,Q01 Q09,triagem,Uma busca sem resultado não deve recuperar seleção antiga ou duplicar o histórico.
+Q10,P2,média,risco,Local,Conclusões contam progresso sem testar Error ou Cancelled,Q11,triagem,Conclusão com erro ou cancelamento não deve ser contabilizada como êxito.
+S01,P2,média,risco,Local,Tamanho do vetor inclui processos sem título compatível,,triagem,Processos incompatíveis não devem gerar opções vazias selecionáveis.
+S04,P2,média,risco,Sistêmico,134 usa total antes da inicialização explícita em 583,,triagem,A primeira carga deve usar total inicializado e produzir o mesmo progresso de uma repetição.
+S08,P2,média,risco,Sistêmico,Busca e salvamento consultam indicadores diferentes,S03 S09,triagem,Busca e gravação devem permanecer indisponíveis enquanto a sessão estiver incompleta.
+S10,P3,média,limitação,Adiar,Seletor 969 retorna −1 apenas no perfil 52395,,triagem,Demonstrar consumo real do seletor na 52395 antes de alterar o retorno isolado.
+L07,P3,baixa,divergência,Investigar,Sigla GS tem interpretações opostas nos dois idiomas,,triagem,Os cabeçalhos nos dois idiomas devem corresponder aos campos reais de gols marcados e sofridos.
+B02,P3,baixa,divergência,Adiar,Reservas e Sub-18 recebem rótulo genérico,,triagem,Cada categoria deve exibir o rótulo correto sem mudar a equipe vinculada.
+F05,P3,baixa,divergência,Local,Chave 6019 vazia aplicada diretamente em inglês,,triagem,A opção inglesa deve continuar identificável quando a tradução da chave 6019 estiver vazia.
+F06,P3,baixa,risco,Adiar,Trim remove espaços em escalares,,triagem,Confirmar quais espaços fazem parte do texto exibido antes de remover a normalização.
+F07,P3,baixa,limitação,Adiar,Texto fixo da janela e entradas de treino permanecem em inglês,,triagem,Separar tradução ausente de legenda fixa e manter os identificadores existentes.
+L06,P3,baixa,risco,Investigar,Nome da equipe resolvido como clube sem teste de subtipo,,triagem,Resolver nomes de clubes e seleções de forma independente do subtipo vizinho.
+M08,P3,baixa,limitação,Adiar,Temporizador residual chama 1413 sem conferir contagem,,triagem,Exigir demonstração de ativação do temporizador antes de incluir a rotina em qualquer correção.
+P10,P3,baixa,divergência,Adiar,Descrições divergentes entre idiomas inclusive chave 4004,,triagem,Associar cada descrição à mesma máscara nos dois idiomas sem alterar bits persistidos.
+Q07,P3,baixa,divergência,Local,Chaves 3015 e 3016 usam textos de clube,,triagem,Os textos de pesquisa de técnico devem descrever a entidade correta sem mudar a filtragem.
+S07,P3,baixa,risco,Local,Ativação sem restaurar explicitamente WindowState,,triagem,Restaurar pela bandeja deve tornar a janela visível e utilizável sem criar outra instância.

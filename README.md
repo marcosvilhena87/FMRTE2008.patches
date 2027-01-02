@@ -28,3 +28,7 @@ A comparação deve retornar True. A aplicação preserva a entrada e cria corri
 ## Origem
 
 O aplicador, o verificador, o manifesto, os testes e os dados de referência vieram da [revisão 8cf2871](https://github.com/marcosvilhena87/FMRTE2008.patches.00/tree/8cf28712587faefb8d95b1582f22c2a01eb284d8). Os experimentos de clonagem e as demais correções permanecem na origem.
+
+## Planejamento
+
+O [plano de correções](docs/plano.md) define a ordem dos ensaios e os critérios de reversão. A [matriz dos 82 achados](matriz/plano.csv) registra uma decisão e um teste por item. Somente PT-P07 integra esta versão.
