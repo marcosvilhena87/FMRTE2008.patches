@@ -91,4 +91,4 @@ A [auditoria](docs/fase02-12.md) exercitou o controle original em português e i
 
 ### Fase 02.13 · Leitura da build 52395
 
-A [auditoria histórica e o roteiro de coleta](docs/fase02-13.md) distinguem os controles anteriores da nova sessão pendente. O coletor apenas lê o jogo e gera uma prévia do peso. A gravação permanece bloqueada.
+A [coleta de Igor e Dorinel](docs/fase02-13.md) registrou duas leituras concordantes dos 100 campos por perfil. A prévia do peso teve zero envios. O empréstimo do híbrido continua indeterminado e a gravação permanece bloqueada.
