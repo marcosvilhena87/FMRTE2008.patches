@@ -164,3 +164,7 @@ O [piloto v20](docs/fase03-7.md) restringe o salvamento de Detalhes ao ano de na
 ### Fase 03.8 · Identidade do jogador-técnico
 
 O [piloto P02 v21](docs/fase03-8.md) testa a edição isolada das quatro referências de PERSON. O ensaio usa uma ficha separada dos controles da tela. O salvamento geral do híbrido permanece bloqueado. Releitura em memória privada não comprova persistência em partida.
+
+### Fase 03.9 · Auditoria independente da v21
+
+**Não liberar a v21 para partida.** A [auditoria e o plano 52395](docs/fase03-9.md) registram duas sobreposições de corpos, perda de uma alteração concorrente nos dois perfis e funções indisponíveis. Ver os [30 métodos](matriz/audit039.csv) e os [oito critérios de avanço](matriz/audit039-bloqueios.csv).
