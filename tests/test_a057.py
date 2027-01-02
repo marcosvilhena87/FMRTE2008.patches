@@ -36,7 +36,7 @@ class Revisao(unittest.TestCase):
         self.assertEqual(self.piloto[p-4:p],self.original[p-4:p])
         self.assertEqual(sum(x!=y for x,y in zip(self.original,self.piloto)),510)
         self.assertEqual(struct.unpack_from('<I',self.piloto,p-8)[0],981)
-        self.assertEqual(struct.unpack_from('<7I',self.piloto,p+988),
+        self.assertEqual(struct.unpack_from('<7I',self.piloto,p+984),
                          (0x1c41,0,0,913,913,67,0x01000089))
 
     def test_exclusoes(self):
