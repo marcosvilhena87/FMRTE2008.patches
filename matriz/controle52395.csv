@@ -9,7 +9,7 @@ caso,escopo,entrada,criterio,estado
 07,réplica,M05 falha intermediária,Identificar o último campo confirmado e impedir continuidade sem releitura,parcial na réplica v10 com último endereço confirmado
 08,partida descartável,Cópia independente e um alvo comum,Apenas o campo permitido muda e nenhum envio contratual ocorre,bloqueado
 09,partida descartável,Dois destinos e cópia nova,Repetir comparação após cada destino sem contaminação,bloqueado
-10,persistência,Salvar em outro arquivo e reabrir,Reconciliar valores por ID e verificar todo o conjunto protegido,bloqueado
+10,persistência,Salvar em outro arquivo e reabrir,Reconciliar valores por ID e verificar todo o conjunto protegido,confirmado para Igor e Dorinel na 02.14
 11,réplica,Isolamento de 749,Preservar 749 e cinco outros chamadores e separar 1085,aprovado estruturalmente na v11
 12,réplica,Leitura incompleta,Rejeitar falso e contagem divergente em quatro momentos,aprovado no hospedeiro v11
 13,réplica,Exclusões por perfil,Conferir 34 máscaras para cada perfil e proteger clínica e vínculos,aprovado em banco sintético v11
@@ -49,6 +49,6 @@ caso,escopo,entrada,criterio,estado
 47,leitura,Cópia descartável 02.13.5,Conferir SHA-256 e referência do par com zero envios,aprovado em leitura com 200 campos coincidentes e zero envios
 48,partida descartável,Dorinel 2882 na 52395,Dois envios de dois bytes e sequência 72 85 85 72,aprovado com sucesso nativo nos dois envios
 49,partida descartável,Estado protegido,Conferir imagem esperada e dupla leitura final sem salvar,aprovado com 27637 bytes restaurados e arquivos iguais
-50,persistência,Dorinel em nova cópia,Salvar 85 kg em arquivo separado e confirmar na reabertura,pendente na partida
-51,persistência,Reversão de Dorinel,Salvar 72 kg em outro arquivo e confirmar em sessão somente leitura,pendente na partida
-52,persistência,Proteção entre sessões,Comparar origem e 99 campos e vínculos e projeções clínicas,pendente na partida
+50,persistência,Dorinel em nova cópia,Salvar 85 kg em arquivo separado e confirmar na reabertura,85 kg confirmados ao reabrir
+51,persistência,Reversão de Dorinel,Salvar 72 kg em outro arquivo e confirmar em sessão somente leitura,72 kg confirmados ao reabrir sem novo envio
+52,persistência,Proteção entre sessões,Comparar origem e 99 campos e vínculos e projeções clínicas,confirmado nas três sessões

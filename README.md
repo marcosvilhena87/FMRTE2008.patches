@@ -123,4 +123,4 @@ O [procedimento](docs/fase02-13-6.md) altera o peso em memória e tenta restaur�
 
 ### Fase 02.14 · Persistência em três sessões
 
-O [roteiro](docs/fase02-14.md) exige duas operações de Salvar como na interface do FM e duas reaberturas. O [preparador](tools/a0514.ps1) deve ser iniciado com o FM fechado. Esta fase altera memória em cópias descartáveis. A homologação real permanece pendente.
+O [roteiro](docs/fase02-14.md) exige duas operações de Salvar como na interface do FM e duas reaberturas. O [preparador](tools/a0514.ps1) deve ser iniciado com o FM fechado. Esta fase altera memória em cópias descartáveis. O relatório das três sessões confirmou 85 kg após a primeira reabertura e 72 kg após a segunda, com os campos protegidos preservados.
