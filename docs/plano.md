@@ -89,3 +89,7 @@ A [auditoria](fase02-5.md) recomenda validar o lote inteiro em A03 antes da prim
 ### Fase 02.6 · PT-A05.4
 
 A [v8](fase02-6.md) antecipa a validação A03 e usa uma leitura privada por operação para A04. A avaliação da estabilidade em partida segue aberta. Permanecem prioritários o reenvio indiscriminado (A06 e M05), a falha silenciosa (M03) e a preservação dos diagnósticos de erro.
+
+### Fase 02.7 · PT-A05.5
+
+A [auditoria](fase02-7.md) recuperou o diagnóstico e manteve o bloco de opções na posição original. Antes da partida, investigar como evitar envios indevidos (A06/M05), detectar escritas incompletas (M03) e distinguir falha parcial de sucesso.

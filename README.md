@@ -64,3 +64,7 @@ A [análise do original e das sete receitas](docs/fase01.md) detalha os limites 
 ### Fase 02.6 · Validação prévia e origem fixa por clique
 
 O [PT-A05.4 experimental](docs/fase02-6.md) valida o lote antes da primeira chamada a 749. A v8 pode ser conferida com `py -3 -m tools.preparar_52395 $env:FMRTE_EXE $env:FM_52395_EXE --versao 8`. A v7 permanece como opção padrão do verificador. Nenhuma dessas receitas está liberada para partidas.
+
+### Fase 02.7 · Auditoria dos 912 bytes
+
+A [revisão do PT-A05.4](docs/fase02-7.md) reduziu a diferença para 510 bytes no PT-A05.5 e recuperou a mensagem detalhada. Use `--versao 9` no verificador de arquivos. As 15 exclusões preservam valores selecionados, mas ainda há reenvio de dados. Uso restrito ao laboratório.
