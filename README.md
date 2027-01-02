@@ -119,4 +119,4 @@ O pré-ensaio da 02.13.5 registrou arquivos iguais e zero envios ao jogo. Os 200
 
 ### Fase 02.13.6 · Escrita experimental em cópia descartável
 
-O [procedimento](docs/fase02-13-6.md) altera o peso em memória e tenta restaurá-lo imediatamente. Use **somente a nova cópia descartável**, nunca salve e encerre a partida ao final. A validação no FM depende do relatório do operador.
+O [procedimento](docs/fase02-13-6.md) altera o peso em memória e tenta restaurá-lo imediatamente. Use **somente a nova cópia descartável**, nunca salve e encerre a partida ao final. O relatório do operador confirmou o ciclo 72 → 85 → 72 kg na build 52395 e a restauração dos 27.637 bytes monitorados. Persistência após reabertura ainda não testada.
