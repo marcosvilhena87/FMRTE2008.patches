@@ -28,6 +28,8 @@ public static partial class Auditoria052 {
         public object panel;
         public Func<int,int,int,int> resolve=Slot511;
         public bool blocked,mapped;
+        public Action<Entry511,bool> guard;
+        public int faultDestination=2;
         public readonly System.Collections.Generic.List<Entry511> journal=new System.Collections.Generic.List<Entry511>();
         int ReadValue(int address,int width) {
             int rid=width==1?597:width==2?598:599;
@@ -102,7 +104,7 @@ public static partial class Auditoria052 {
                 return a.destination==b.destination?a.field-b.field:a.destination-b.destination;
             });
             foreach(Entry511 e in plan) {
-                bool inject=e.destination==2 && fault!="";
+                bool inject=e.destination==faultDestination && fault!="";
                 int addr=e.address,w=e.width;
                 if(inject && fault=="conflict")((int[])Get(null,669))[addr]++;
                 if(inject && fault=="read")Put(null,1272,addr);
@@ -117,11 +119,13 @@ public static partial class Auditoria052 {
                 Put(null,867,inject && fault=="drift"?1:0);
                 int rid=w==1?605:w==2?604:603;
                 object val=Convert.ChangeType(e.value,w==1?typeof(byte):w==2?typeof(short):typeof(int));
+                if(guard!=null)guard(e,false);
                 journal.Add(e);
                 int count=(int)mod.ResolveMethod(0x06000000+rid).Invoke(null,new object[]{addr,val});
                 if(count!=w)throw new InvalidOperationException("write");
                 if(inject && fault=="post")Put(null,1272,addr);
                 if(ReadValue(addr,w)!=e.value)throw new InvalidOperationException("verify");
+                if(guard!=null)guard(e,true);
                 last=addr;confirmed++;
             }
             completed=true;

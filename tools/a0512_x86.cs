@@ -82,7 +82,7 @@ public static partial class Auditoria052 {
         for(int i=0;i<bank.Length;i++)Check(bank[i]==initial[i]);
         return true;
     }
-    static void Panel512(string lang,string[] lines,bool partial,bool weight=false) {
+    static void Panel512(string lang,string[] lines,bool partial,bool weight=false,string audit=null) {
         var strings=new System.Collections.SortedList();
         foreach(string line in lines) {
             var parts=line.Split('\t');
@@ -125,6 +125,7 @@ public static partial class Auditoria052 {
             var session=new Session511{panel=panel,options=opts,players=list,fault=partial?"false":"",mapped=true,resolve=Address512};
             list.SelectedIndexChanged+=session.Selected;
             if(weight) {
+                if(audit!=null) {Audit5133(button,session,bank,initial,audit);return;}
                 Weight5132(button,session,bank,initial,lang);
                 return;
             }
@@ -161,6 +162,8 @@ public static partial class Auditoria052 {
         foreach(string lang in new[]{"portugues","english"}) {
             Panel512(lang,lines,false);Panel512(lang,lines,true);
             Panel512(lang,lines,false,true);
+            foreach(string test in Cases5133)Panel512(lang,lines,false,true,test);
+            Console.WriteLine("A05133_OK lang="+lang+" cases="+Cases5133.Length);
         }
         Console.WriteLine("A0512_CLR_X86_OK");
     }
