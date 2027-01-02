@@ -2,6 +2,10 @@
 
 Correções pontuais e reversíveis do editor original FMRTE 2008. Cada correção deve identificar o defeito, limitar a alteração às instruções necessárias e demonstrar a restauração byte a byte. O editor e as partidas ficam fora do repositório.
 
+## Fase 02 · Encerramento experimental
+
+A [auditoria final](docs/fase02-15.md) confirmou a reversão das nove receitas de laboratório e a persistência do peso de Dorinel na 52395 pelo script externo. **Nenhuma receita de clonagem foi liberada para uso em partida.** O cenário A05 com origem contratada e dois destinos continua aberto. Consulte a [matriz de decisões](matriz/fase02-fechamento.csv) antes de executar os ensaios históricos.
+
 ## PT-P07 · Gravação de MAC e MAD
 
 O editor original troca os valores de meia-atacante central e direito ao gravar posições, inclusive sem edição. O [manifesto](patches/PT-P07.json) troca duas referências no método RID 845 (IL 486 e 510). Apenas dois bytes mudam. Veja o [mapa](matriz/PT-P07.csv) e os [perfis](matriz/PT-P07-builds.csv).
@@ -27,7 +31,7 @@ A comparação deve retornar True. A aplicação preserva a entrada e cria corri
 
 ## Origem
 
-O aplicador, o verificador, o manifesto, os testes e os dados de referência vieram da [revisão 8cf2871](https://github.com/marcosvilhena87/FMRTE2008.patches.00/tree/8cf28712587faefb8d95b1582f22c2a01eb284d8). Os experimentos de clonagem e as demais correções permanecem na origem.
+O aplicador, o verificador, o manifesto, os testes e os dados de referência vieram da [revisão 8cf2871](https://github.com/marcosvilhena87/FMRTE2008.patches.00/tree/8cf28712587faefb8d95b1582f22c2a01eb284d8). Os experimentos de clonagem deste repositório estão separados das correções liberadas.
 
 ## Planejamento
 

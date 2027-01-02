@@ -1,26 +1,26 @@
 caso,escopo,entrada,criterio,estado
 00,arquivos,Editor original e FM 52395,Hashes reconhecidos e reversão integral,conferido
-01,leitura,Partida base pausada,Origem e dois destinos distintos com IDs e endereços estáveis e referências resolvidas,pendente
-02,leitura,Duas leituras consecutivas,Comparar fichas completas e confirmar contratos empréstimos Relations e coleções clínicas,pendente
+01,leitura,Partida base pausada,Origem e dois destinos distintos com IDs e endereços estáveis e referências resolvidas,pendente segundo destino real
+02,leitura,Duas leituras consecutivas,Comparar fichas completas e confirmar contratos empréstimos Relations e coleções clínicas,par conferido em 02.14 sem prova real de Relations ou LOAN ativo
 03,réplica,A03 destino repetido,Recusar toda a lista antes da primeira gravação,aprovado na réplica v8
-04,réplica,A04 origem mutável,Uma leitura por clique verificada na v8. Interrupção em caso de alteração externa ainda pendente,parcial
+04,réplica,A04 origem mutável,Uma leitura por clique verificada na v8. Interrupção em caso de alteração externa ainda pendente,guarda do par testada em 02.13.3 sem prova geral de concorrência
 05,réplica,A06 marcar todos,Zero envios ao escolher não alterar nenhum campo,aprovado no banco v11 nos dois perfis injetados
-06,réplica,M03 retorno zero ou parcial,Interromper e relatar gravação incompleta,parcial na réplica v10 de peso com exceção ao hospedeiro
-07,réplica,M05 falha intermediária,Identificar o último campo confirmado e impedir continuidade sem releitura,parcial na réplica v10 com último endereço confirmado
-08,partida descartável,Cópia independente e um alvo comum,Apenas o campo permitido muda e nenhum envio contratual ocorre,bloqueado
-09,partida descartável,Dois destinos e cópia nova,Repetir comparação após cada destino sem contaminação,bloqueado
-10,persistência,Salvar em outro arquivo e reabrir,Reconciliar valores por ID e verificar todo o conjunto protegido,confirmado para Igor e Dorinel na 02.14
+06,réplica,M03 retorno zero ou parcial,Interromper e relatar gravação incompleta,retornos verificados no host externo em 02.13.5 e 02.13.6 sem correção global
+07,réplica,M05 falha intermediária,Identificar o último campo confirmado e impedir continuidade sem releitura,interrupção e compensação em bancada sem prova de lote real
+08,partida descartável,Cópia independente e um alvo comum,Apenas o campo permitido muda e nenhum envio contratual ocorre,bloqueado para destino comum. Caso 48 cobre híbrido
+09,partida descartável,Dois destinos e cópia nova,Repetir comparação após cada destino sem contaminação,bloqueado até homologação de dois destinos e vínculos ativos
+10,persistência,Salvar em outro arquivo e reabrir,Reconciliar valores por ID e verificar todo o conjunto protegido,confirmado para o peso de Igor para Dorinel em 02.14 sem cobertura de Relations
 11,réplica,Isolamento de 749,Preservar 749 e cinco outros chamadores e separar 1085,aprovado estruturalmente na v11
 12,réplica,Leitura incompleta,Rejeitar falso e contagem divergente em quatro momentos,aprovado no hospedeiro v11
 13,réplica,Exclusões por perfil,Conferir 34 máscaras para cada perfil e proteger clínica e vínculos,aprovado em banco sintético v11
-14,interface,Detecção de jogador-técnico,Resolver o perfil real sem injeção e validar os cinco fluxos externos,pendente
+14,interface,Detecção de jogador-técnico,Resolver o perfil real sem injeção e validar os cinco fluxos externos,perfil comprovado externamente e cinco fluxos em bancada. Interface pendente
 15,réplica,Classificação por marcadores,Identificar automaticamente as quatro fichas nas 16 combinações,aprovado na v12
 16,réplica,Leituras e releituras,Recusar falha e contagem divergente antes de entregar o lote,aprovado na v12
 17,offline,Capturas de O,Comparar perfil e ID e peso em dois registros,aprovado em amostras sintéticas
 18,réplica,Clique WinForms,Identificar perfis e aplicar as 15 opções no mesmo clique,aprovado com adaptador v13
 19,réplica,Repetição,Segundo clique sem novos envios e limpeza da lista,aprovado em 82 casos v13
 20,réplica,Falhas no segundo destino,Confirmar primeiro e preservar terceiro em três larguras,aprovado em 54 casos v13
-21,interface,Integração na janela completa,Validar seleção e rótulos reais sem entrega temporária do hospedeiro,pendente
+21,interface,Integração na janela completa,Validar seleção e rótulos reais sem entrega temporária do hospedeiro,pendente integração sem adaptador
 22,painel,Clone Center original e dois idiomas,Conferir 15 opções e disparar botão de 1088,aprovado com adaptador e banco privado
 23,estrutura,Mapa de 100 campos,Conferir largura e deslocamentos para ambos os perfis,conferido em CIL e CLR com ressalvas P02 e P07
 24,réplica,Controle dos cinco chamadores,Executar métodos originais com serviços isolados,A01 reproduzido nos três comandos coletivos
