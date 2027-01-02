@@ -1,0 +1,9 @@
+id,controle_v21,pendencia,criterio_para_avancar
+M01,abertura e fechamento,exceção de fechamento pode ocultar erro anterior,registrar as duas falhas e recuperar sessão
+M02,retorno e tamanho integral,1348 e 1374 compartilham bytes de EH com gravadores,separar corpos e repetir varreduras interrompidas
+M03,largura e parada do lote,1394 e 602 sobrepõem EH e não há compensação geral,zero sobreposição e detectar alteração parcial sem repetição cega
+A05,contratos e empréstimos isolados,clonagem ampla e exclusão de sobrenome,validar dois destinos e reversão após falha sem suprimir edições válidas
+H02,distinção de PLAYER e PERSON,sobrenome omitido em 749 comum e híbrido geral bloqueado,testar identidade explícita e edição não clínica preservando as coleções
+H01,consulta e validação de coleções,tratamento e comandos coletivos sem efeito clínico,bloquear comandos sem suporte ou implementar edição coerente e recarga
+M05,ano isolado em 423,país valor preço e mudança de dia não salvos,controle por campo e aviso explícito para ação indisponível
+P02,ficha separada com uma referência,sem integração à tela nem proteção autônoma da versão carregada,recusar conflito externo e validar persistência das quatro referências
