@@ -100,3 +100,7 @@ A [investigação nativa](docs/fase02-13-1.md) identificou a contagem de contrat
 ### Fase 02.13.2 · Peso e preservação
 
 O [ensaio do Clone Center](docs/fase02-13-2.md) isolou o peso em O+28 nos dois perfis. A reversão foi conferida em banco privado. P02 e P07 permanecem abertos nos caminhos originais e a escrita na partida continua bloqueada.
+
+### Fase 02.13.3 · Revalidação e recuperação
+
+A [auditoria do peso](docs/fase02-13-3.md) cobre alterações na origem e no destino, cópias incompletas e recuperação condicionada ao estado observado. A compensação funciona em réplicas privadas. Conflitos encerram a sessão e podem deixar o peso alterado. A partida permanece protegida contra escrita pelo coletor.

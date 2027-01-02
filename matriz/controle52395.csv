@@ -36,3 +36,7 @@ caso,escopo,entrada,criterio,estado
 34,réplica,P02 e P07,Recusar os demais 99 campos por perfil e validar O+28,aprovado no CLR x86 em dois idiomas
 35,réplica,Igor para Dorinel,Preservar origem e blocos protegidos e restaurar byte a byte,1549 bytes restaurados na reprodução privada
 36,réplica,Conflito na recuperação,Recusar sobrescrita em caso de divergência,aprovado em seis blocos sintéticos
+37,réplica,Revalidação dos dois perfis,Recusar mudança em cada um dos 200 campos antes do envio,aprovado em blocos privados
+38,réplica,Retorno curto com peso aparentemente correto,Recusar confirmação e conferir restauração,aprovado na réplica de bytes
+39,réplica,Primeiro destino do painel,Verificar diário e impedir repetição após falha,15 casos por idioma no CLR x86
+40,réplica,Conflito tardio ou reparo falho,Bloquear sem declarar recuperação indevida,aprovado sem garantia de restauração em conflito
