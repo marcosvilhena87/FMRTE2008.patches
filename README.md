@@ -84,3 +84,7 @@ A [v12](docs/fase02-10.md) classifica jogador e jogador-técnico por dois marcad
 ### Fase 02.11 · Clique integrado em laboratório
 
 O [PT-A06-click-lab](docs/fase02-11.md) combina a identificação automática e as 15 opções no mesmo clique WinForms. O adaptador x86 é obrigatório. Os ensaios usam banco sintético e não autorizam gravação em partida.
+
+### Fase 02.12 · Auditoria do painel original
+
+A [auditoria](docs/fase02-12.md) exercitou o controle original em português e inglês, conferiu os [100 campos](matriz/clone-100.csv) nos dois perfis e reproduziu A01 nos três comandos coletivos. O hospedeiro continua necessário. A gravação em partida permanece bloqueada.

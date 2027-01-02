@@ -21,3 +21,7 @@ caso,escopo,entrada,criterio,estado
 19,réplica,Repetição,Segundo clique sem novos envios e limpeza da lista,aprovado em 82 casos v13
 20,réplica,Falhas no segundo destino,Confirmar primeiro e preservar terceiro em três larguras,aprovado em 54 casos v13
 21,interface,Integração na janela completa,Validar seleção e rótulos reais sem entrega temporária do hospedeiro,pendente
+22,painel,Clone Center original e dois idiomas,Conferir 15 opções e disparar botão de 1088,aprovado com adaptador e banco privado
+23,estrutura,Mapa de 100 campos,Conferir largura e deslocamentos para ambos os perfis,conferido em CIL e CLR com ressalvas P02 e P07
+24,réplica,Controle dos cinco chamadores,Executar métodos originais com serviços isolados,A01 reproduzido nos três comandos coletivos
+25,réplica,Interrupção após 100 confirmações,Bloquear repetição e recusar recuperação com conflito,aprovado no banco privado

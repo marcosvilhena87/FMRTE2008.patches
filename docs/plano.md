@@ -109,3 +109,7 @@ A [v12](fase02-10.md) elimina a injeção do tipo na carga sintética e testa le
 ### Fase 02.11 · Integração do clique
 
 A [v13](fase02-11.md) executa a política seletiva no hospedeiro durante o evento 1085. A auditoria seguinte deve verificar a entrega temporária, os rótulos traduzidos, a recuperação após falha parcial e os cinco chamadores externos. Antes de gravar em jogo é necessário confirmar os endereços de cada campo e a integração na janela completa.
+
+### Fase 02.12 · Painel e cinco chamadores
+
+A [auditoria](fase02-12.md) reproduz A01 nos RIDs 1144–1146 e registra as divergências P02 e P07. Manter os três comandos fora da alteração de clonagem. Antes de escrever em partida, validar em leitura as raízes indiretas e os destinos, integrar a entrega sem o adaptador temporário e comprovar recuperação em condições reais.
