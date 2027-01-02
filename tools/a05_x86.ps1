@@ -39,6 +39,7 @@ try {
     $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a059_x86.cs'))
     $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a0510_x86.cs'))
     $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a0511_x86.cs'))
+    $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a0512_x86.cs'))
     Add-Type -TypeDefinition $code -ReferencedAssemblies System.Windows.Forms,System.Drawing,System
     [Auditoria052]::Run($bytes,$false)
     $lab7 = Join-Path $dir 'v7.lab'
@@ -92,6 +93,7 @@ try {
     python -m tools.patches aplicar $Original patches/PT-A06-click-lab.json $lab13
     if ($LASTEXITCODE) {throw 'Replica 0511'}
     [Auditoria052]::Run0511([IO.File]::ReadAllBytes($lab13))
+    [Auditoria052]::Run0512([IO.File]::ReadAllBytes($lab13),[IO.File]::ReadAllBytes($values),[IO.File]::ReadAllLines((Resolve-Path 'matriz/clone-idiomas.tsv').Path))
 } finally {
     Pop-Location
     Remove-Item -LiteralPath $dir -Recurse -Force
