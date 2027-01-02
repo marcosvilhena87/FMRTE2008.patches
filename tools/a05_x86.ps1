@@ -33,6 +33,7 @@ try {
     if ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($bytes)).Replace('-','') -ne '758F41AB13B99EFE6DAB60142F6F3DC7B948D5BEE6E28B1F511C43810D3A6CDF') {throw 'Hash da replica'}
     $code = (Get-Content -Raw (Join-Path $PSScriptRoot 'a052_x86.cs')) + [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a054_x86.cs'))
     $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a055_x86.cs'))
+    $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a056_x86.cs'))
     Add-Type -TypeDefinition $code -ReferencedAssemblies System.Windows.Forms,System.Drawing,System
     [Auditoria052]::Run($bytes,$false)
     $lab7 = Join-Path $dir 'v7.lab'
@@ -55,6 +56,12 @@ try {
     python -c "from pathlib import Path;import sys;from tools.a055 import imagem;Path(sys.argv[2]).write_bytes(imagem(Path(sys.argv[1]).read_bytes()))" $Original $fixture
     if ($LASTEXITCODE) {throw 'Replica 055'}
     [Auditoria052]::Run055([IO.File]::ReadAllBytes($fixture))
+    $pilot8 = Join-Path $dir 'v8.lab'
+    python -m tools.patches aplicar $Original patches/PT-A05.4-lab.json $pilot8
+    if ($LASTEXITCODE) {throw 'Piloto 056'}
+    python -c "from pathlib import Path;import sys;from tools.a056_lab import replica;Path(sys.argv[2]).write_bytes(replica(Path(sys.argv[1]).read_bytes()))" $Original $fixture
+    if ($LASTEXITCODE) {throw 'Replica 056'}
+    [Auditoria052]::Run056([IO.File]::ReadAllBytes($pilot8),[IO.File]::ReadAllBytes($fixture))
 } finally {
     Pop-Location
     Remove-Item -LiteralPath $dir -Recurse -Force
