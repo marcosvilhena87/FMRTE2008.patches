@@ -114,3 +114,5 @@ A coleta 02.13.4 confirmou concordância dos 200 campos com a 02.13.1 e registro
 ### Fase 02.13.5 · Retornos nativos e cópia descartável
 
 A [auditoria](docs/fase02-13-5.md) confronta os retornos de 1417 e 1418 com os métodos 1411 e 1413 no CLR x86. Com o FM fechado, o [preparador](tools/a05135.ps1) cria uma cópia verificada e aguarda a confirmação do operador para fazer a coleta somente em leitura.
+
+O pré-ensaio da 02.13.5 registrou arquivos iguais e zero envios ao jogo. Os 200 campos coincidiram com a referência. Os resumos das coleções diferiram entre sessões, com contagens estáveis. A escrita continua bloqueada.
