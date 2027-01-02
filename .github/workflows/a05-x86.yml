@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/m03*', 'tests/test_m03*', 'patches/PT-M03-lab.json', 'matriz/m03.csv', 'tools/m02*', 'tests/test_m02*', 'patches/PT-M02-lab.json', 'matriz/m02.csv', 'tools/m01*', 'tests/test_m01*', 'patches/PT-M01-lab.json', 'matriz/m01.csv', 'tools/fase03.py', 'tests/test_fase03.py', 'matriz/fase03-*.csv', 'tools/a05*', 'tools/patches.py', '.github/workflows/a05-x86.yml', 'tests/test_a05*']
+    paths: ['patches/PT-M03-A05-lab.json', 'matriz/a05-integrado.csv', 'tools/m03*', 'tests/test_m03*', 'patches/PT-M03-lab.json', 'matriz/m03.csv', 'tools/m02*', 'tests/test_m02*', 'patches/PT-M02-lab.json', 'matriz/m02.csv', 'tools/m01*', 'tests/test_m01*', 'patches/PT-M01-lab.json', 'matriz/m01.csv', 'tools/fase03.py', 'tests/test_fase03.py', 'matriz/fase03-*.csv', 'tools/a05*', 'tools/patches.py', '.github/workflows/a05-x86.yml', 'tests/test_a05*']
 permissions:
   contents: read
 jobs:

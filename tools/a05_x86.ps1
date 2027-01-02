@@ -44,7 +44,15 @@ try {
     $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a05133_x86.cs'))
     $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a05134_x86.cs'))
     $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a05135_x86.cs'))
+    $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a05_integrado_x86.cs'))
     Add-Type -TypeDefinition $code -ReferencedAssemblies System.Windows.Forms,System.Drawing,System
+    $v17 = Join-Path $dir 'v17.lab'
+    $control = Join-Path $dir 'mutante17.lab'
+    python -m tools.patches aplicar $Original patches/PT-M03-A05-lab.json $v17
+    if ($LASTEXITCODE) {throw 'Piloto 034'}
+    python -c "from pathlib import Path;import sys;from tools.a05_integrado_lab import replica;b=Path(sys.argv[1]).read_bytes();Path(sys.argv[2]).write_bytes(replica(b));Path(sys.argv[3]).write_bytes(replica(b,True))" $Original $fixture $control
+    if ($LASTEXITCODE) {throw 'Replica 034'}
+    [Auditoria052]::Run034([IO.File]::ReadAllBytes($v17),[IO.File]::ReadAllBytes($fixture),[IO.File]::ReadAllBytes($control))
     [Auditoria052]::Run($bytes,$false)
     $lab7 = Join-Path $dir 'v7.lab'
     python -m tools.patches aplicar $Original patches/PT-A05.3-lab.json $lab7
@@ -57,6 +65,13 @@ try {
     if ($LASTEXITCODE) {throw 'Replica v7'}
     $bytes = [IO.File]::ReadAllBytes($fixture)
     if ([BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash($bytes)).Replace('-','') -ne '80DB40EFAED1085B948333A96D20B6ED291EE8A7BF0965BE655EE3A08F7C2B1D') {throw 'Hash v7'}
+    $v17 = Join-Path $dir 'v17.lab'
+    $control = Join-Path $dir 'mutante17.lab'
+    python -m tools.patches aplicar $Original patches/PT-M03-A05-lab.json $v17
+    if ($LASTEXITCODE) {throw 'Piloto 034'}
+    python -c "from pathlib import Path;import sys;from tools.a05_integrado_lab import replica;b=Path(sys.argv[1]).read_bytes();Path(sys.argv[2]).write_bytes(replica(b));Path(sys.argv[3]).write_bytes(replica(b,True))" $Original $fixture $control
+    if ($LASTEXITCODE) {throw 'Replica 034'}
+    [Auditoria052]::Run034([IO.File]::ReadAllBytes($v17),[IO.File]::ReadAllBytes($fixture),[IO.File]::ReadAllBytes($control))
     [Auditoria052]::Run($bytes,$true)
     $seq = Join-Path $dir 'sequencia.lab'
     $control = Join-Path $dir 'controle.lab'
