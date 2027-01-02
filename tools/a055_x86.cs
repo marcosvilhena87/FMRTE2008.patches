@@ -21,7 +21,7 @@ public static partial class Auditoria052 {
                     Check(log[2*i+1]==expectedWeight);
                 }
             Console.WriteLine("AUDIT55 keys="+string.Join(",",keys)+" mask="+mask+
-                " short="+shortWrite+" attempts="+total+" weights="+weights+
+                " short="+shortWrite+" attempts="+total+" weights="+weights+" verifiedWeight="+expectedWeight+
                 " error="+(actual==null?"none":actual.Name));
             Check(actual==error && count==total && weights==(expectedWeight<0?0:(count==226?2:1)));
             Check(Get(panel,1068)==current && Get(current,743)==relations);
