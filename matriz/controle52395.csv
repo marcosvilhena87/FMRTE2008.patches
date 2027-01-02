@@ -47,3 +47,5 @@ caso,escopo,entrada,criterio,estado
 45,CLR x86,Uma transferência de um byte,Exigir sucesso e dois bytes para o peso,recusada e restaurada na bancada
 46,preparação,Máscara 16383,Excluir P02 e P07 e impedir mudanças de escopo,15 variações rejeitadas
 47,leitura,Cópia descartável 02.13.5,Conferir SHA-256 e referência do par com zero envios,aprovado em leitura com 200 campos coincidentes e zero envios
+48,partida descartável,Dorinel 2882 na 52395,Dois envios de dois bytes e sequência 72 85 85 72,pendente na partida
+49,partida descartável,Estado protegido,Conferir imagem esperada e dupla leitura final sem salvar,pendente na partida
