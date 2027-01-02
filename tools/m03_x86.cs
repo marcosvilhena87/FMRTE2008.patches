@@ -56,6 +56,25 @@ public static class M03Test {
         Check((IntPtr)F(1495).GetValue(writer)==IntPtr.Zero,"batch retry close");
         Console.WriteLine("M03_BATCH stop=2 retry=3 closed=2");
     }
+    static void Partial(byte[] pilot,Process self,IntPtr p){
+        // Só na réplica, reduzir o pedido nativo a 1 sem mudar o contrato de 2.
+        byte[] copy=(byte[])pilot.Clone();
+        int i=0x2a1e0+12+9+8;
+        Check(copy[i]==4 && copy[i+1]==0x8e && copy[i+2]==0x69,"length");
+        copy[i]=0x17;copy[i+1]=0;copy[i+2]=0;
+        m=Assembly.Load(copy).ManifestModule;
+        F(667).SetValue(null,self);
+        foreach(short before in new short[]{72,328}){
+            Marshal.WriteInt16(p,before);
+            Fail(delegate{M(604).Invoke(null,new object[]{p.ToInt32(),(short)85});});
+            Check(Marshal.ReadInt16(p)==before+13,"partial");
+        }
+        m=Assembly.Load(pilot).ManifestModule;
+        F(667).SetValue(null,self);
+        Check(Convert.ToInt32(M(604).Invoke(null,new object[]{p.ToInt32(),(short)72}))==2 &&
+              Marshal.ReadInt16(p)==72,"restore");
+        Console.WriteLine("M03_SHORT detected=2 apparent_success=1 restored=72");
+    }
     static void Matrix(byte[] pilot){
         int cases=0;
         foreach(int id in new[]{1412,1413})
@@ -107,6 +126,7 @@ public static class M03Test {
                 }
                 Console.WriteLine("M03_NATIVE widths=4 invalid=4 M02=4");
                 Batch(self,p);
+                Partial(pilot,self,p);
                 Matrix(pilot);
             }finally{Marshal.FreeHGlobal(p);}
         }
