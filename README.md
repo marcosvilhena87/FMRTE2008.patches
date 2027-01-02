@@ -156,3 +156,7 @@ O [piloto v18](docs/fase03-5.md) distingue PLAYER de PERSON antes do acesso clí
 ### Fase 03.6 · H01 na build 52395
 
 O [piloto v19](docs/fase03-6.md) reconhece as coleções de lesões e suspensões após validar PLAYER e PERSON. Preserva o bloqueio de envios clínicos e do salvamento híbrido. A alteração das caixas na interface não trata a condição. Uso exclusivo em laboratório.
+
+### Fase 03.7 · M05 em Detalhes
+
+O [piloto v20](docs/fase03-7.md) restringe o salvamento de Detalhes ao ano de nascimento do jogador comum na 52395. Os demais controles não são salvos nessa experiência. Exige identidade e data estáveis e confirmação por releitura. Uso exclusivo em laboratório.
