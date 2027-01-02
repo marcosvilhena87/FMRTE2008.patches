@@ -28,5 +28,8 @@ caso,escopo,entrada,criterio,estado
 26,histórico,Controles 316261 e 3901159,Reprocessar 100 campos nos três casos,100 por ficha e 96 escalares comparáveis
 27,histórico,Jogador-técnico 2882,Separar valores recuperados de referências e ausências,88 valores e 4 estados de identidade
 28,leitura,Nova sessão 52395,Dupla leitura integral do par 2111614 e 2882 e validação das raízes,dupla leitura registrada e 100 campos por ficha conferidos
-29,leitura,Empréstimo do híbrido,Determinar vínculo por caminho independente,pendente
+29,leitura,Empréstimo do híbrido,Determinar vínculo por caminho independente,vetor identificado e contagem real pendente
 30,prévia,Somente peso,Calcular a diferença sem enviar dados,prévia conferida de 72 para 85 kg e zero envios
+31,nativo,Coleção CONTRACT,Confrontar tipo e contagem nos dois perfis,confirmado na imagem 52395
+32,nativo,Coleções de Dorinel,Separar lesão e suspensão dos registros no exterior,tipos identificados por RTTI
+33,leitura,Par 2111614 e 2882,Enumerar vínculos ativos no vetor e repetir os blocos,pendente na partida
