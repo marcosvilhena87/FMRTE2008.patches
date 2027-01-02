@@ -49,7 +49,7 @@ def contar(codigo, frequencias, limites=None):
             saltos.add(pos + delta)
         elif op in (33, 35):
             pos += 8
-        elif op in (32, 34, 40, 111, 114, 115, 116, 117, 123, 124, 125,
+        elif op in (32, 34, 40, 111, 114, 115, 116, 117, 121, 123, 124, 125,
                     126, 128, 140, 141, 143, 165, 208, 0xfe06, 0xfe15, 0xfe16):
             pos += 4
         elif 14 <= op <= 19 or op == 31:
