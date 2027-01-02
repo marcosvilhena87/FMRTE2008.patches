@@ -25,7 +25,7 @@ public static partial class Auditoria052 {
         public string fault;
         public int delivered,confirmed,last;
         public bool completed;
-        public int sourceKey;
+        public object panel;
         int ReadValue(int address,int width) {
             int rid=width==1?597:width==2?598:599;
             return Convert.ToInt32(mod.ResolveMethod(0x06000000+rid).Invoke(null,new object[]{address}));
@@ -43,8 +43,18 @@ public static partial class Auditoria052 {
         public void Selected(object sender,EventArgs args) {
             object[] batch=players.SelectedItem as object[];
             if(batch==null)return;
-            if(++delivered!=1 || options.Items.Count!=15 || batch.Length!=players.Items.Count)
-                throw new InvalidOperationException("selection");
+            int index=players.SelectedIndex;
+            try {
+                delivered++;
+                completed=false;confirmed=0;last=0;
+                if(index!=players.Items.Count-1 || batch.Length!=players.Items.Count || options.Items.Count!=15)
+                    throw new InvalidOperationException("selection");
+                Apply(batch);
+            } finally {
+                players.Items.RemoveAt(index);
+            }
+        }
+        void Apply(object[] batch) {
             int mask=0;
             for(int i=0;i<15;i++) {
                 if(options.GetItemCheckState(i)==CheckState.Indeterminate)
@@ -52,7 +62,7 @@ public static partial class Auditoria052 {
                 if(options.GetItemChecked(i))mask|=1<<i;
             }
             int[] keys=new int[batch.Length];
-            keys[0]=sourceKey;
+            keys[0]=Convert.ToInt32(Get(panel,1067));
             for(int i=1;i<batch.Length;i++)
                 keys[i]=((System.Collections.Generic.KeyValuePair<int,string>)players.Items[i-1]).Key;
             var plan=new System.Collections.Generic.List<Entry511>();
@@ -84,6 +94,7 @@ public static partial class Auditoria052 {
                 int addr=e.address,w=e.width;
                 if(inject && fault=="conflict")((int[])Get(null,669))[addr]++;
                 if(inject && fault=="read")Put(null,1272,addr);
+                if(inject && fault=="identity")((int[])Get(null,669))[Root(batch[2])]++;
                 Validate(batch[e.destination],keys[e.destination]);
                 if(ReadValue(addr,w)!=e.prior)throw new InvalidOperationException("conflict");
                 Put(null,1375,inject && fault=="false"?0:1);
@@ -99,6 +110,27 @@ public static partial class Auditoria052 {
                 last=addr;confirmed++;
             }
             completed=true;
+        }
+    }
+    // Oráculo independente da ordem dos desvios da política.
+    static int Expected511(int f) {
+        if(f>=803 && f<=810)return 4;
+        if(f>=811 && f<=864 && f!=859)return 5;
+        if(f>=778 && f<=802)return 6;
+        switch(f) {
+            case 748:case 749:return 0;
+            case 750:return 1;
+            case 753:return 2;
+            case 769:case 770:return 3;
+            case 766:return 7;
+            case 767:return 8;
+            case 771:return 9;
+            case 772:return 10;
+            case 773:return 11;
+            case 774:return 12;
+            case 765:return 13;
+            case 764:return 14;
+            default:return -1;
         }
     }
     static int trials511;
@@ -128,7 +160,7 @@ public static partial class Auditoria052 {
             for(int i=0;i<(fault=="missing"?14:15);i++)options.Items.Add(i.ToString(),(mask&(1<<i))!=0);
             if(fault=="ambiguous")options.SetItemCheckState(0,CheckState.Indeterminate);
             var session=new Session511{players=list,options=options,fault=fault,
-                sourceKey=Convert.ToInt32(Get(panel,1067))};
+                panel=panel};
             list.SelectedIndexChanged+=session.Selected;
             button.Click+=(EventHandler)Delegate.CreateDelegate(typeof(EventHandler),panel,click);
             if(fault=="initial")Put(null,1272,Root510(4)+28);
@@ -145,7 +177,8 @@ public static partial class Auditoria052 {
                 int one=Slot511(Root510(2),types[1],focus),two=Slot511(Root510(3),types[2],focus);
                 int value=before[Slot511(Root510(1),types[0],focus)];
                 expected[one]=value;
-                bool prior=fault=="read" || fault=="conflict";
+                bool prior=fault=="read" || fault=="conflict" || fault=="identity";
+                if(fault=="identity")expected[Root510(3)]++;
                 if(fault=="conflict")expected[two]++;
                 if(!prior)expected[two]=value+(fault=="drift"?1:0);
                 Check(session.confirmed==1 && session.last==one && Read(870)==(prior?1:2));
@@ -157,17 +190,16 @@ public static partial class Auditoria052 {
                 for(int g=0;g<15;g++)if((mask&(1<<g))==0)count+=3*sizes[g];
                 Check(session.delivered==1 && Read(870)==count && session.confirmed==count);
                 for(int f=748;f<=864;f++) {
-                    int g=Group59(f);
+                    int g=Expected511(f);
                     if(g<0 || (mask&(1<<g))!=0)continue;
                     for(int j=1;j<=3;j++)
                         expected[Slot511(Root510(j+1),types[j],f)]=before[Slot511(Root510(1),types[0],f)];
                 }
-                // Remover a entrega privada antes de repetir o clique.
-                list.Items.RemoveAt(3);
-                session.delivered=0;session.completed=false;
+                Check(list.Items.Count==3);
                 button.PerformClick();
-                Check(session.completed && session.delivered==1 && Read(870)==count);
+                Check(session.completed && session.delivered==2 && session.confirmed==0 && Read(870)==count);
             }
+            Check(list.Items.Count==3 && options.Items.Count==(fault=="missing"?14:15));
             for(int i=0;i<bank.Length;i++)if(expected[i]!=bank[i])
                 throw new Exception("A0511 unexpected cell "+i+" fault="+fault);
             trials511++;
@@ -188,10 +220,10 @@ public static partial class Auditoria052 {
             foreach(string fault in new[]{"initial","late","duplicate","missing","ambiguous"})
                 Cycle511(p,0,fault,-1);
             foreach(int f in new[]{771,764,766})
-                foreach(string fault in new[]{"read","conflict","false","zero","short","long","drift","post"})
+                foreach(string fault in new[]{"read","conflict","identity","false","zero","short","long","drift","post"})
                     Cycle511(p,32767^(1<<Group59(f)),fault,f);
         }
-        Check(trials511==140);
-        Console.WriteLine("A0511_CLR_X86_OK trials="+trials511+" repeated=82 profiles=16 faults=58");
+        Check(trials511==146);
+        Console.WriteLine("A0511_CLR_X86_OK trials="+trials511+" repeated=82 profiles=16 faults=64");
     }
 }
