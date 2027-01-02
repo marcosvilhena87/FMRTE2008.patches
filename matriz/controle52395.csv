@@ -43,3 +43,7 @@ caso,escopo,entrada,criterio,estado
 41,CLR x86,RIDs 604 e 598 originais,Compensar na memória do próprio teste e conferir os blocos,1585 bytes conferidos no controle
 42,CLR x86,Falhas na compensação,Recusar contagem incoerente e verificação incerta ou conflitante,simulação no hospedeiro
 43,leitura,Coleta 02.13.4,Reproduzir três operações em cópias de duas leituras idênticas,concluído em cópias com zero envios ao FM
+44,CLR x86,Retornos nativos,Confrontar 1417 e 1418 com 1411 e 1413,conferido no próprio processo e com identificador nulo
+45,CLR x86,Uma transferência de um byte,Exigir sucesso e dois bytes para o peso,recusada e restaurada na bancada
+46,preparação,Máscara 16383,Excluir P02 e P07 e impedir mudanças de escopo,15 variações rejeitadas
+47,leitura,Cópia descartável 02.13.5,Conferir SHA-256 e referência do par com zero envios,pendente na partida
