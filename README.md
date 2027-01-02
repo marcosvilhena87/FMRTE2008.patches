@@ -60,3 +60,7 @@ A [análise do original e das sete receitas](docs/fase01.md) detalha os limites 
 ### Fase 02.5 · Auditoria de gravação e preparação da 52395
 
 [Relatório](docs/fase02-5.md) · [Matriz de controle](matriz/controle52395.csv). A réplica com savePlayer integral demonstrou reenvio mesmo com as 15 exclusões. A verificação dos arquivos passou. A gravação em partida permanece bloqueada.
+
+### Fase 02.6 · Validação prévia e origem fixa por clique
+
+O [PT-A05.4 experimental](docs/fase02-6.md) valida o lote antes da primeira chamada a 749. A v8 pode ser conferida com `py -3 -m tools.preparar_52395 $env:FMRTE_EXE $env:FM_52395_EXE --versao 8`. A v7 permanece como opção padrão do verificador. Nenhuma dessas receitas está liberada para partidas.

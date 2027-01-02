@@ -85,3 +85,7 @@ O [ensaio contratual](fase02-4.md) cobre os RIDs 1085, 749, 357 e 364 em réplic
 ### Fase 02.5 · Ordem de intervenção
 
 A [auditoria](fase02-5.md) recomenda validar o lote inteiro em A03 antes da primeira gravação, separar autorização e valor em A06/M05, tratar retornos curtos em M03 e verificar estabilidade em A04. A checagem dos arquivos 52395 foi concluída. A [matriz](../matriz/controle52395.csv) registra as condições ainda pendentes.
+
+### Fase 02.6 · PT-A05.4
+
+A [v8](fase02-6.md) antecipa a validação A03 e usa uma leitura privada por operação para A04. A avaliação da estabilidade em partida segue aberta. Permanecem prioritários o reenvio indiscriminado (A06 e M05), a falha silenciosa (M03) e a preservação dos diagnósticos de erro.
