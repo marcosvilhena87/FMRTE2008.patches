@@ -96,3 +96,7 @@ A [coleta de Igor e Dorinel](docs/fase02-13.md) registrou duas leituras concorda
 ### Fase 02.13.1 · Vínculos do jogador-técnico
 
 A [investigação nativa](docs/fase02-13-1.md) identificou a contagem de contratos dos dois perfis. O [novo coletor](tools/a05131.ps1) salva em json e mantém a gravação bloqueada. Na partida observada, Dorinel apresentou um único FULL e nenhum LOAN. Os 100 campos de cada perfil coincidiram com a coleta anterior.
+
+### Fase 02.13.2 · Peso e preservação
+
+O [ensaio do Clone Center](docs/fase02-13-2.md) isolou o peso em O+28 nos dois perfis. A reversão foi conferida em banco privado. P02 e P07 permanecem abertos nos caminhos originais e a escrita na partida continua bloqueada.

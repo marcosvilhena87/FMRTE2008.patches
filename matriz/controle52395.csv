@@ -33,3 +33,6 @@ caso,escopo,entrada,criterio,estado
 31,nativo,Coleção CONTRACT,Confrontar tipo e contagem nos dois perfis,confirmado na imagem 52395
 32,nativo,Coleções de Dorinel,Separar lesão e suspensão dos registros no exterior,tipos identificados por RTTI
 33,leitura,Par 2111614 e 2882,Enumerar vínculos ativos no vetor e repetir os blocos,confirmado em duas leituras na 02.13.1
+34,réplica,P02 e P07,Recusar os demais 99 campos por perfil e validar O+28,aprovado no CLR x86 em dois idiomas
+35,réplica,Igor para Dorinel,Preservar origem e blocos protegidos e restaurar byte a byte,1549 bytes restaurados na reprodução privada
+36,réplica,Conflito na recuperação,Recusar sobrescrita em caso de divergência,aprovado em seis blocos sintéticos
