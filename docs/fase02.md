@@ -49,3 +49,5 @@ py -3 -m tools.patches reverter A05.lab $plano A05.restaurado
 1. Verificar o método no CLR x86 isolado com acesso ao jogo desativado. Instrumentar o despacho real de 357 e 364, as exclusões, falha no segundo destino e atualização da origem. Rejeitar seleção inválida ou coincidente antes dos ensaios.
 2. Avaliar os riscos independentes de A03, A04, A06, P07, clínica e M05. Não presumir segurança das demais gravações. Se a origem variar, interromper e revisar a política de releitura.
 3. Só depois, na 52395, comparar cópias descartáveis equivalentes com original, piloto e restaurado. Exigir um campo permitido efetivamente transferido, contratos e empréstimos estáveis nos três jogadores, zero envios contratuais da clonagem, edição contratual normal fora dela e persistência após reabertura. Reverter o editor não restaura a partida.
+
+A [auditoria 02.1](fase02-1.md) amplia a verificação das exclusões, da recuperação e da releitura. O estado do piloto permanece experimental.

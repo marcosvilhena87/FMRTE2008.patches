@@ -40,3 +40,7 @@ A [análise do original e das sete receitas](docs/fase01.md) detalha os limites 
 ### Fase 02 · PT-A05 experimental
 
 [Ensaio de isolamento contratual](docs/fase02.md) em cópia descartável. A receita v5 é exclusiva de laboratório offline. Não carregar no jogo. PT-P07 continua sendo a única correção destinada a uso no escopo homologado.
+
+### Fase 02.1 · Auditoria do piloto
+
+[Resultados, limites e reprodução no CLR x86](docs/fase02-1.md). O ensaio de releitura mostra que dois destinos podem receber valores diferentes. A seleção da própria origem continua possível no trecho testado. Não usar em partida.
