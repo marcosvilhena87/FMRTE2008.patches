@@ -4,9 +4,9 @@ caso,escopo,entrada,criterio,estado
 02,leitura,Duas leituras consecutivas,Comparar fichas completas e confirmar contratos empréstimos Relations e coleções clínicas,pendente
 03,réplica,A03 destino repetido,Recusar toda a lista antes da primeira gravação,aprovado na réplica v8
 04,réplica,A04 origem mutável,Uma leitura por clique verificada na v8. Interrupção em caso de alteração externa ainda pendente,parcial
-05,réplica,A06 marcar todos,Zero envios ao escolher não alterar nenhum campo,bloqueado
-06,réplica,M03 retorno zero ou parcial,Interromper e relatar gravação incompleta,bloqueado
-07,réplica,M05 falha intermediária,Identificar o último campo confirmado e impedir continuidade sem releitura,bloqueado
+05,réplica,A06 marcar todos,Zero envios ao escolher não alterar nenhum campo,aprovado somente na réplica v10 de peso
+06,réplica,M03 retorno zero ou parcial,Interromper e relatar gravação incompleta,parcial na réplica v10 de peso com exceção ao hospedeiro
+07,réplica,M05 falha intermediária,Identificar o último campo confirmado e impedir continuidade sem releitura,parcial na réplica v10 com último endereço confirmado
 08,partida descartável,Cópia independente e um alvo comum,Apenas o campo permitido muda e nenhum envio contratual ocorre,bloqueado
 09,partida descartável,Dois destinos e cópia nova,Repetir comparação após cada destino sem contaminação,bloqueado
 10,persistência,Salvar em outro arquivo e reabrir,Reconciliar valores por ID e verificar todo o conjunto protegido,bloqueado

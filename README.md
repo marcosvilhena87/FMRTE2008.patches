@@ -68,3 +68,7 @@ O [PT-A05.4 experimental](docs/fase02-6.md) valida o lote antes da primeira cham
 ### Fase 02.7 · Auditoria dos 912 bytes
 
 A [revisão do PT-A05.4](docs/fase02-7.md) reduziu a diferença para 510 bytes no PT-A05.5 e recuperou a mensagem detalhada. Use `--versao 9` no verificador de arquivos. As 15 exclusões preservam valores selecionados, mas ainda há reenvio de dados. Uso restrito ao laboratório.
+
+### Fase 02.8 · Escrita seletiva em réplica
+
+O [ensaio PT-A06-peso-lab](docs/fase02-8.md) restringe 749 ao peso em um banco sintético. Valida exclusão, conflito e retorno de escrita. A v10 é exclusiva do laboratório e não substitui a v9.
