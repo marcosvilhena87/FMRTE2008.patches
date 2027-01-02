@@ -17,3 +17,7 @@ caso,escopo,entrada,criterio,estado
 15,réplica,Classificação por marcadores,Identificar automaticamente as quatro fichas nas 16 combinações,aprovado na v12
 16,réplica,Leituras e releituras,Recusar falha e contagem divergente antes de entregar o lote,aprovado na v12
 17,offline,Capturas de O,Comparar perfil e ID e peso em dois registros,aprovado em amostras sintéticas
+18,réplica,Clique WinForms,Identificar perfis e aplicar as 15 opções no mesmo clique,aprovado com adaptador v13
+19,réplica,Repetição,Segundo clique sem novos envios e limpeza da lista,aprovado em 82 casos v13
+20,réplica,Falhas no segundo destino,Confirmar primeiro e preservar terceiro em três larguras,aprovado em 54 casos v13
+21,interface,Integração na janela completa,Validar seleção e rótulos reais sem entrega temporária do hospedeiro,pendente

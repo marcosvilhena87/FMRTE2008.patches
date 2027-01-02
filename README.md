@@ -80,3 +80,7 @@ A [v11 de laboratório](docs/fase02-9.md) mantém o RID 749 original e separa a 
 ### Fase 02.10 · Perfil automático na réplica 52395
 
 A [v12](docs/fase02-10.md) classifica jogador e jogador-técnico por dois marcadores e confere ID e peso em releitura. O leitor offline aceita duas capturas binárias da mesma raiz. A classificação na interface e a gravação em partida permanecem pendentes.
+
+### Fase 02.11 · Clique integrado em laboratório
+
+O [PT-A06-click-lab](docs/fase02-11.md) combina a identificação automática e as 15 opções no mesmo clique WinForms. O adaptador x86 é obrigatório. Os ensaios usam banco sintético e não autorizam gravação em partida.

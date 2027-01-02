@@ -105,3 +105,7 @@ A [auditoria da v10](fase02-9.md) identifica o impacto global de alterar 749. A 
 ### Fase 02.10 · Identificação e leituras
 
 A [v12](fase02-10.md) elimina a injeção do tipo na carga sintética e testa leituras incompletas. A etapa de integração precisa unir a detecção à política seletiva sem pressupor que a réplica mínima já carrega todos os grupos. Validar a origem do vetor, o tipo na interface, o ciclo dos handles e os cinco fluxos externos antes de liberar a gravação.
+
+### Fase 02.11 · Integração do clique
+
+A [v13](fase02-11.md) executa a política seletiva no hospedeiro durante o evento 1085. A auditoria seguinte deve verificar a entrega temporária, os rótulos traduzidos, a recuperação após falha parcial e os cinco chamadores externos. Antes de gravar em jogo é necessário confirmar os endereços de cada campo e a integração na janela completa.
