@@ -48,3 +48,7 @@ A [análise do original e das sete receitas](docs/fase01.md) detalha os limites 
 ### Fase 02.2 · PT-A05.2 e A03
 
 [Resultado, limites e reprodução no Windows](docs/fase02-2.md). A receita v6 acrescenta vetos de autoclonagem. O controle de lote é externo ao editor. A validação CLR x86 permanece pendente. Não usar o piloto em partida.
+
+### Fase 02.3 · Homologação isolada no CLR x86
+
+[Relatório e limites](docs/fase02-3.md) · [Execução nº 6](https://github.com/marcosvilhena87/FMRTE2008.patches/actions/runs/53228499655/job/164835722734). A pendência de execução das réplicas foi resolvida com 22 casos aprovados por versão. A v7 restaura Relations. A aprovação continua restrita ao laboratório.

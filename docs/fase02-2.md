@@ -41,3 +41,5 @@ python -m unittest discover -s tests -v
 ```
 
 Exigir três JIT_OK e RID1085_REPLICA_OK x86 22. A [réplica](../tools/a052_x86.cs) invoca o evento com controles privados, chave sintética no lugar da consulta 780, destino em sender e cópia descartável em currentP. Ela omite a chamada 749 e os diálogos. Ensaios previstos: cinco vetos, nenhuma exclusão, todas e 15 individuais. Nessa configuração os 15 casos exercitam o evento, mas somente o peso recebe verificação de valor específica. A comparação de ID da origem relida depende dos testes do piloto, pois a réplica reutiliza a mesma cópia. Essas restrições impedem extrapolar o resultado para gravações reais.
+
+Atualização da [Fase 02.3](fase02-3.md) — os 22 casos da réplica v6 foram confirmados no CLR x86. As limitações relativas à gravação real permanecem.

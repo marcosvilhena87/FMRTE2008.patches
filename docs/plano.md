@@ -73,3 +73,7 @@ A05 passou da investigação inicial ao [piloto offline](fase02.md). A classific
 ### Fase 02.2 · A03 e A05
 
 [Guardas de autoclonagem e controle externo do lote](fase02-2.md). A03 tem cobertura parcial em 1085. A05 continua experimental. A estabilidade integral da origem e a confirmação de gravações no editor permanecem abertas.
+
+### Fase 02.3 · Homologação isolada
+
+[Provas e limites](fase02-3.md). Réplicas v6 e v7 aprovadas no CLR x86. A v7 restaura o vínculo de Relations do destino. Falta comprovar estabilidade de valores e tratamento de falhas no caminho de gravação real.
