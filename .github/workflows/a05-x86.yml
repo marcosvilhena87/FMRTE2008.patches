@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/a05*', 'tools/patches.py', '.github/workflows/a05-x86.yml', 'tests/test_a05*']
+    paths: ['tools/fase03.py', 'tests/test_fase03.py', 'matriz/fase03-*.csv', 'tools/a05*', 'tools/patches.py', '.github/workflows/a05-x86.yml', 'tests/test_a05*']
 permissions:
   contents: read
 jobs:
