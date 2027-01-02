@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/fase03.py', 'tests/test_fase03.py', 'matriz/fase03-*.csv', 'tools/a05*', 'tools/patches.py', '.github/workflows/a05-x86.yml', 'tests/test_a05*']
+    paths: ['tools/m01*', 'tests/test_m01*', 'patches/PT-M01-lab.json', 'matriz/m01.csv', 'tools/fase03.py', 'tests/test_fase03.py', 'matriz/fase03-*.csv', 'tools/a05*', 'tools/patches.py', '.github/workflows/a05-x86.yml', 'tests/test_a05*']
 permissions:
   contents: read
 jobs:
@@ -22,3 +22,5 @@ jobs:
           if ($LASTEXITCODE) {throw 'Testes'}
           & "$env:windir\SysWOW64\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -File tools/a05_x86.ps1 -Original $env:FMRTE_EXE
           if ($LASTEXITCODE) {throw 'JIT'}
+          & "$env:windir\SysWOW64\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -File tools/m01_x86.ps1 -Original $env:FMRTE_EXE
+          if ($LASTEXITCODE) {throw 'M01 CLR'}
