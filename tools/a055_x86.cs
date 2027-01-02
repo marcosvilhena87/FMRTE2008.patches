@@ -29,7 +29,7 @@ public static partial class Auditoria052 {
         }
     }
     public static void Run055(byte[] image) {
-        SelectImage(image,"cb868dfe02fed23083bb14e1060e4b907dbb1e336a05035466c42afec6a40d9f");
+        SelectImage(image,"2b0444bcc376cbe4275179c7812c43785d157e4b2ae07fbda79206255040e2ef");
         Put(null,764,100);Put(null,868,32);Put(null,869,20);
         object panel=Blank(mod.ResolveMethod(0x0600043d).DeclaringType);
         Put(panel,1067,42); Put(panel,1068,Player(10,10,10));

@@ -4,7 +4,7 @@ from .a054 import campo
 from .verificar import analisar, contar, exigir, resumo
 from collections import Counter
 
-HASH = "cb868dfe02fed23083bb14e1060e4b907dbb1e336a05035466c42afec6a40d9f"
+HASH = "2b0444bcc376cbe4275179c7812c43785d157e4b2ae07fbda79206255040e2ef"
 
 
 def imagem(original):
@@ -39,7 +39,7 @@ def imagem(original):
             if n!=653:
                 criar += b'\x16'
         criar += b'\x73'+(0x06000000+n).to_bytes(4,'little')+campo(0x7d,f)
-    criar += b'\x02'+campo(0x7b,737)+campo(0x7e,1377)+b'\x03\x58'+campo(0x7d,712)
+    criar += b'\x02'+campo(0x7b,737)+campo(0x7e,1377)+b'\x03\x58'+bytes.fromhex('6fb5020006')
     substituir(747,criar)
 
     # Campo 669 é um int[] privado da classe dos serviços. O cursor avança
