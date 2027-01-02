@@ -160,3 +160,7 @@ O [piloto v19](docs/fase03-6.md) reconhece as coleções de lesões e suspensõe
 ### Fase 03.7 · M05 em Detalhes
 
 O [piloto v20](docs/fase03-7.md) restringe o salvamento de Detalhes ao ano de nascimento do jogador comum na 52395. Os demais controles não são salvos nessa experiência. Exige identidade e data estáveis e confirmação por releitura. Uso exclusivo em laboratório.
+
+### Fase 03.8 · Identidade do jogador-técnico
+
+O [piloto P02 v21](docs/fase03-8.md) testa a edição isolada das quatro referências de PERSON. O ensaio usa uma ficha separada dos controles da tela. O salvamento geral do híbrido permanece bloqueado. Releitura em memória privada não comprova persistência em partida.
