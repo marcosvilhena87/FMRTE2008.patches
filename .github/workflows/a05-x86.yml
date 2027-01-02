@@ -18,6 +18,8 @@ jobs:
         run: |
           $env:FMRTE_EXE = Join-Path $env:RUNNER_TEMP 'FMRTE.exe'
           Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/marcosvilhena87/FMRTE2008/b6a362945dae0c4b5df806b382c176ea8c37f2fa/FMRTE.exe' -OutFile $env:FMRTE_EXE
+          & "$env:windir\SysWOW64\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -File tools/h02_x86.ps1 -Original $env:FMRTE_EXE
+          if ($LASTEXITCODE) {throw 'H02 CLR'}
           python -m unittest discover -s tests -v
           if ($LASTEXITCODE) {throw 'Testes'}
           & "$env:windir\SysWOW64\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -File tools/a05_x86.ps1 -Original $env:FMRTE_EXE
@@ -30,5 +32,3 @@ jobs:
           if ($LASTEXITCODE) {throw 'M03 CLR'}
           & "$env:windir\SysWOW64\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -File tools/h02_x86.ps1 -Original $env:FMRTE_EXE
           if ($LASTEXITCODE) {throw 'H02 CLR'}
-          & "$env:windir\SysWOW64\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -File tools/h01_x86.ps1 -Original $env:FMRTE_EXE
-          if ($LASTEXITCODE) {throw 'H01 CLR'}

@@ -130,7 +130,7 @@ public static partial class H02Test {
                     W(table+4*(i+1),o);
                     W(o+280,101+i);W(o+288,201+i);W(o+316,301+i);
                     if(i==0){Set(a,734,o);F(1068).SetValue(panel,a);}
-                    else list.Items.Add(Activator.CreateInstance(mod.ResolveType(0x1b000004),new object[]{i+1,"D"+i}));
+                    else list.Items.Add(Activator.CreateInstance(m.ResolveType(0x1b000004),new object[]{i+1,"D"+i}));
                     refs[i]=Snapshot();
                 }
                 Action run=delegate{M(1085).Invoke(panel,new object[]{null,EventArgs.Empty});};
