@@ -77,3 +77,7 @@ A05 passou da investigação inicial ao [piloto offline](fase02.md). A classific
 ### Fase 02.3 · Homologação isolada
 
 [Provas e limites](fase02-3.md). Réplicas v6 e v7 aprovadas no CLR x86. A v7 restaura o vínculo de Relations do destino. Falta comprovar estabilidade de valores e tratamento de falhas no caminho de gravação real.
+
+### Fase 02.4 · A05 e M03
+
+O [ensaio contratual](fase02-4.md) cobre os RIDs 1085, 749, 357 e 364 em réplica. Tratar como pendência independente a perda do retorno em 602–605. A conclusão do manipulador não garante a transferência dos bytes.

@@ -52,3 +52,7 @@ A [análise do original e das sete receitas](docs/fase01.md) detalha os limites 
 ### Fase 02.3 · Homologação isolada no CLR x86
 
 [Relatório e limites](docs/fase02-3.md) · [Execução nº 6](https://github.com/marcosvilhena87/FMRTE2008.patches/actions/runs/53228499655/job/164835722734). A pendência de execução das réplicas foi resolvida com 22 casos aprovados por versão. A v7 restaura Relations. A aprovação continua restrita ao laboratório.
+
+### Fase 02.4 · Preservação contratual no CLR x86
+
+[Resultados e controles positivos](docs/fase02-4.md). O ensaio conserva o despacho contratual e substitui as escritas externas por contadores privados. O piloto PT-A05.3 não foi alterado. O uso em partidas continua pendente.
