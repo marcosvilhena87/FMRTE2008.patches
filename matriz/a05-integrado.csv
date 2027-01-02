@@ -1,0 +1,8 @@
+rid,original_il,v17_il,verificacao
+1085,-,00F1 00F8,limpar FULL e LOAN apenas em V3 após pré-validação
+1085,00F2 00F7,0106 010B,atribuir Relations de V2 a V3
+1085,0127-02DF,0127-02DF,preservar 441 bytes das opções
+1085,0304,02EF,chamar 749 em V3
+749,00BC 00CF,00BC 00CF,despachar LOAN e FULL se presentes
+357,0012 002A 0042 005A 0072 008A 00A2 00BA 00D2 00EA 0102 011A,igual,12 gravações FULL
+364,0012 002A 0042 005A 0072 008A,igual,6 gravações LOAN
