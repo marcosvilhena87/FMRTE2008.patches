@@ -144,3 +144,7 @@ O [piloto de leitura](docs/fase03-2.md) incorpora M01, valida o retorno e a quan
 ### Fase 03.3 · PT-M03 experimental
 
 O [piloto integrado](docs/fase03-3.md) incorpora M01 e M02 e verifica a contagem e o retorno nativo nos [cinco gravadores](matriz/m03.csv). O fechamento cobre os 21 consumidores. A reversão restaura o executável. Uma gravação parcial pode ter alterado dados antes da exceção. Uso exclusivo em laboratório.
+
+### Fase 03.4 · Isolamento contratual no Clone Center
+
+O [PT-M03-A05-lab v17](docs/fase03-4.md) acrescenta ao M03 somente o clique do RID 1085. A cópia de trabalho recebe Relations do destino e deixa de encaminhar FULL e LOAN. A edição contratual fora da clonagem conserva seus gravadores. Uso exclusivo em laboratório. H02, P02 e o controle das demais gravações continuam pendentes.
