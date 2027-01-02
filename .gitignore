@@ -1,0 +1,6 @@
+*.exe
+*.bak
+*.fm
+*.dll
+__pycache__/
+*.pyc
