@@ -28,7 +28,7 @@ def jogador(base, estado):
 def trecho(b, inicio, fim, atual, locais, banco):
     # Os construtores produzem instâncias privadas. As chamadas contratuais
     # registram o receptor. Não se simula a implementação nativa do jogo.
-    pilha, chamadas = [], []
+    pilha, chamadas = ([locais[0]] if inicio == 30 else []), []
     pc = inicio
     while pc < fim:
         op = b[pc]
@@ -41,7 +41,11 @@ def trecho(b, inicio, fim, atual, locais, banco):
             rid = token & 0xffffff
         if op == 0:
             continue
-        if op == 0x12:
+        if op == 0x79:
+            if b[pc:pc+4] != bytes.fromhex("0400001b") or type(pilha[-1]) is not int:
+                raise AssertionError("unbox")
+            pc += 4
+        elif op == 0x12:
             pilha.append(locais[b[pc]])
             pc += 1
         elif op == 0x28 and rid == 254 and token >> 24 == 10:

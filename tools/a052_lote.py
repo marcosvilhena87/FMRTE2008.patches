@@ -16,7 +16,8 @@ def lote(origem, destinos, ler, preparar, confirmar):
         ids, ponteiros = set(), set()
         def validar(ficha):
             ident, ptr = ficha[734], ficha[729]
-            if not ident or not ptr or ident in ids or ptr in ponteiros:
+            if (type(ident) is not int or ident <= 0 or type(ptr) is not int
+                    or not 0 < ptr < 2**32 or ident in ids or ptr in ponteiros):
                 raise ValueError("identidade ausente ou repetida")
             ids.add(ident)
             ponteiros.add(ptr)
@@ -28,20 +29,28 @@ def lote(origem, destinos, ler, preparar, confirmar):
             vistos.add(atual)
             alvos[atual] = deepcopy(ler(atual))
             validar(alvos[atual])
+        def conferir():
+            if ler(origem) != base:
+                raise ValueError("origem alterada")
+            for chave, esperado in alvos.items():
+                if ler(chave) != esperado:
+                    raise ValueError("destino alterado: %s" % chave)
+
         for atual, antes in alvos.items():
-            if ler(origem) != base or ler(atual) != antes:
-                raise ValueError("mudança antes da preparação")
+            conferir()
             copia = preparar(deepcopy(base), deepcopy(antes))
             if copia[729] != antes[729] or copia[739] is not None or copia[740] is not None:
                 raise ValueError("isolamento inválido")
-            if ler(origem) != base or ler(atual) != antes:
-                raise ValueError("mudança antes da confirmação")
+            copia[743] = deepcopy(antes[743])
+            conferir()
             em_gravacao = True
             if confirmar(atual, copia) is not True:
                 raise ValueError("confirmação incompleta")
             depois = ler(atual)
-            if ler(origem) != base or any(antes[k] != depois[k] for k in (729,734,739,740)):
+            if ler(origem) != base or any(antes[k] != depois[k] for k in (729,734,739,740,743)):
                 raise ValueError("divergência após confirmação")
+            alvos[atual] = deepcopy(depois)
+            conferir()
             resultado['confirmados'].append(atual)
             em_gravacao = False
     except Exception as erro:
