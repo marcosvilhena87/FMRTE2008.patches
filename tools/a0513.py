@@ -37,7 +37,7 @@ def u(b,i=0):
     return struct.unpack_from('<I',b,i)[0]
 
 
-def amostra(ler,ids,rows):
+def amostra(ler,ids,rows,*,auditar=None):
     blocos={}
     def exato(p,n):
         exigir(65536<=p<=2**32-n and 0<n<=8000000,'Intervalo inválido')
@@ -102,7 +102,10 @@ def amostra(ler,ids,rows):
         link=u(obj,p+160)
         contrato='ausente'
         emprestimo='nao_determinado_no_hibrido' if tipo else 'ausente'
-        if link:
+        detalhes={}
+        if auditar:
+            contrato,emprestimo,detalhes=auditar(obj,p,bloco)
+        elif link:
             refs=bloco(link,4 if tipo else 8)
             if u(refs):
                 full=bloco(u(refs),84)
@@ -116,6 +119,9 @@ def amostra(ler,ids,rows):
                 emprestimo=sha(loan)
         clin=u(obj,48)
         estado={}
+        if auditar:
+            exigir(clin,'Raiz clínica ausente')
+            protegidos=set(blocos)
         if clin:
             exigir(clin!=u(obj,p+48),'Alias clínico com sobrenome')
             dados=bloco(clin,48)
@@ -129,18 +135,20 @@ def amostra(ler,ids,rows):
                     for j in range(n):
                         elem=bloco(u(refs,j*4),tam)
                         exigir(not tags or struct.unpack_from('<II',elem)==tags,'Elemento clínico inválido')
+        if auditar:
+            detalhes['resumo_colecoes']=sha(b''.join(v for k,v in blocos.items() if k not in protegidos))
         fichas.append(dict(id=ident,indice=slot,perfil=('jogador','jogador-tecnico')[tipo],
                            campos=valores,contrato=contrato,emprestimo=emprestimo,
-                           clinica=estado or 'raiz_ausente',personalidade='PERSON_DATA'))
+                           clinica=estado or 'raiz_ausente',personalidade='PERSON_DATA',**detalhes))
     exigir(exato(LISTA-4,16)==cab and exato(vetor,total*4)==slots,'Vetor mudou')
     return fichas,blocos
 
 
-def conferir(ler,ids=(2111614,2882)):
+def conferir(ler,ids=(2111614,2882),*,auditar=None):
     exigir(len(set(ids))==len(ids)==2 and all(0<x<2**31 for x in ids),'Par inválido')
     rows=mapa()
-    a=amostra(ler,ids,rows)
-    b=amostra(ler,ids,rows)
+    a=amostra(ler,ids,rows,auditar=auditar)
+    b=amostra(ler,ids,rows,auditar=auditar)
     exigir(a==b,'As duas capturas divergem. Não prosseguir.')
     origem,destino=a[0]
     peso=origem['campos'][764]
