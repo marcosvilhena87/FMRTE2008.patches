@@ -93,7 +93,7 @@ try {
     python -m tools.patches aplicar $Original patches/PT-A06-click-lab.json $lab13
     if ($LASTEXITCODE) {throw 'Replica 0511'}
     [Auditoria052]::Run0511([IO.File]::ReadAllBytes($lab13))
-    [Auditoria052]::Run0512([IO.File]::ReadAllBytes($lab13),[IO.File]::ReadAllBytes($values),[IO.File]::ReadAllLines((Resolve-Path 'matriz/clone-idiomas.tsv').Path))
+    [Auditoria052]::Run0512([IO.File]::ReadAllBytes($lab13),[IO.File]::ReadAllBytes($values),[IO.File]::ReadAllLines((Resolve-Path 'matriz/clone-idiomas.tsv').Path),[IO.File]::ReadAllLines((Resolve-Path 'matriz/clone-100.csv').Path))
 } finally {
     Pop-Location
     Remove-Item -LiteralPath $dir -Recurse -Force

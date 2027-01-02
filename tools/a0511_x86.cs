@@ -26,6 +26,9 @@ public static partial class Auditoria052 {
         public int delivered,confirmed,last;
         public bool completed;
         public object panel;
+        public Func<int,int,int,int> resolve=Slot511;
+        public bool blocked,mapped;
+        public readonly System.Collections.Generic.List<Entry511> journal=new System.Collections.Generic.List<Entry511>();
         int ReadValue(int address,int width) {
             int rid=width==1?597:width==2?598:599;
             return Convert.ToInt32(mod.ResolveMethod(0x06000000+rid).Invoke(null,new object[]{address}));
@@ -45,11 +48,16 @@ public static partial class Auditoria052 {
             if(batch==null)return;
             int index=players.SelectedIndex;
             try {
+                if(blocked)throw new InvalidOperationException("reload");
+                journal.Clear();
                 delivered++;
                 completed=false;confirmed=0;last=0;
                 if(index!=players.Items.Count-1 || batch.Length!=players.Items.Count || options.Items.Count!=15)
                     throw new InvalidOperationException("selection");
                 Apply(batch);
+            } catch {
+                blocked=true;
+                throw;
             } finally {
                 players.Items.RemoveAt(index);
             }
@@ -73,14 +81,18 @@ public static partial class Auditoria052 {
                 int group=Group59(f);
                 if(group<0 || (mask&(1<<group))!=0)continue;
                 int width=Width59(group);
-                int source=Slot511(Root(batch[0]),Profile(batch[0]),f);
-                if(unique.Contains(source))throw new InvalidOperationException("alias");
-                unique.Add(source);
+                int source=resolve(Root(batch[0]),Profile(batch[0]),f);
+                for(int b=0;b<(mapped?width:1);b++) {
+                    if(unique.Contains(source+b))throw new InvalidOperationException("alias");
+                    unique.Add(source+b);
+                }
                 int value=ReadValue(source,width);
                 for(int i=1;i<batch.Length;i++) {
-                    int addr=Slot511(Root(batch[i]),Profile(batch[i]),f);
-                    if(unique.Contains(addr))throw new InvalidOperationException("alias");
-                    unique.Add(addr);
+                    int addr=resolve(Root(batch[i]),Profile(batch[i]),f);
+                    for(int b=0;b<(mapped?width:1);b++) {
+                        if(unique.Contains(addr+b))throw new InvalidOperationException("alias");
+                        unique.Add(addr+b);
+                    }
                     int prior=ReadValue(addr,width);
                     if(prior!=value)plan.Add(new Entry511{address=addr,width=width,prior=prior,
                         value=value,destination=i,field=f});
@@ -96,6 +108,8 @@ public static partial class Auditoria052 {
                 if(inject && fault=="read")Put(null,1272,addr);
                 if(inject && fault=="identity")((int[])Get(null,669))[Root(batch[2])]++;
                 Validate(batch[e.destination],keys[e.destination]);
+                if(resolve(Root(batch[e.destination]),Profile(batch[e.destination]),e.field)!=addr)
+                    throw new InvalidOperationException("relocated");
                 if(ReadValue(addr,w)!=e.prior)throw new InvalidOperationException("conflict");
                 Put(null,1375,inject && fault=="false"?0:1);
                 Put(null,1377,inject && fault=="short"?w-1:inject && fault=="zero"?0:
@@ -103,6 +117,7 @@ public static partial class Auditoria052 {
                 Put(null,867,inject && fault=="drift"?1:0);
                 int rid=w==1?605:w==2?604:603;
                 object val=Convert.ChangeType(e.value,w==1?typeof(byte):w==2?typeof(short):typeof(int));
+                journal.Add(e);
                 int count=(int)mod.ResolveMethod(0x06000000+rid).Invoke(null,new object[]{addr,val});
                 if(count!=w)throw new InvalidOperationException("write");
                 if(inject && fault=="post")Put(null,1272,addr);

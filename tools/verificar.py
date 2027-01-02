@@ -72,7 +72,7 @@ def comparar(linhas, referencia=None):
     exigir(resumo(dados.encode()) == MATRIZ, "Inventário CIL divergente")
 
 
-def analisar(b, referencia=None, *, corpos=None, campos=None):
+def analisar(b, referencia=None, *, corpos=None, campos=None, nomes=None):
     exigir(len(b) == 649728 and resumo(b) == SHA, "Imagem desconhecida (tamanho ou SHA-256)")
 
     def u(p):
@@ -122,7 +122,7 @@ def analisar(b, referencia=None, *, corpos=None, campos=None):
            "Contagens CLI divergentes")
     guid = fluxos["#GUID"] + 16*(u(p+4)-1)
     metodos = p + 10*tabelas[0] + 6*tabelas[1] + 14*tabelas[2] + 6*tabelas[4]
-    if campos is not None:
+    if campos is not None or nomes is not None:
         # FieldList e assinatura são índices de 16 bits nesta imagem fixa.
         tipos = p + 10*tabelas[0] + 6*tabelas[1]
         for i in range(tabelas[2]):
@@ -130,7 +130,11 @@ def analisar(b, referencia=None, *, corpos=None, campos=None):
             limite = u(tipos + 14*(i+1) + 10) if i+1 < tabelas[2] else tabelas[4]+1
             for rid in range(primeiro, limite):
                 campo = metodos - 6*(tabelas[4]-rid+1)
-                campos[0x04000000 + rid] = (i+1, u(campo), u(campo+4))
+                if nomes is not None:
+                    inicio_nome = fluxos["#Strings"] + u(campo+2)
+                    nomes[rid] = b[inicio_nome:b.index(0,inicio_nome)].decode()
+                if campos is not None:
+                    campos[0x04000000 + rid] = (i+1, u(campo), u(campo+4))
     linhas, freq = [], Counter()
     for rid in range(1, tabelas[6]+1):
         rva = d(metodos + 14*(rid-1))

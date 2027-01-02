@@ -33,7 +33,42 @@ public static partial class Auditoria052 {
             Check(Read(1272)==250);
         }
     }
-    static void Panel512(string lang,string[] lines) {
+    static readonly int[] Hybrid512=new int[865];
+    static int Address512(int root,int type,int field) {
+        int off=Read(type==1?Hybrid512[field]:field);
+        int group=Expected511(field);
+        if(group>=4 && group<=6) {
+            int slot=group==4?(type==1?292+Read(1291):Read(752)):(type==1?292+Read(776):Read(777));
+            int ptr=(int)M512(599).Invoke(null,new object[]{root+slot});
+            if(ptr<75000 || ptr>79900)throw new InvalidOperationException("indirect");
+            return checked(ptr+off);
+        }
+        return checked(root+292*type+off);
+    }
+    static void VerifyMap512(string[] rows) {
+        M512(754).Invoke(null,null);M512(1171).Invoke(null,null);
+        Check(rows.Length==101 && Read(752)==440 && Read(1291)==204 && Read(777)==204 && Read(776)==-88);
+        for(int i=1;i<rows.Length;i++) {
+            string[] a=rows[i].Split(',');
+            int f=int.Parse(a[1]),h=int.Parse(a[7]),g=int.Parse(a[0]);
+            Check(Expected511(f)==g && Width59(g)==int.Parse(a[3]) && F(f).Name==a[2]);
+            Check(Read(f)==int.Parse(a[5]) && Read(h)+(f==h?0:292)==int.Parse(a[6]));
+            Check(Hybrid512[f]==0);Hybrid512[f]=h;
+        }
+    }
+    static bool Reconcile512(int[] bank,int[] initial,Session511 session) {
+        // Somente banco privado. Recusar toda a recuperação se o estado divergir.
+        int[] predicted=(int[])initial.Clone();
+        foreach(var e in session.journal) {
+            if(initial[e.address]!=e.prior)return false;
+            predicted[e.address]=e.value;
+        }
+        for(int i=0;i<bank.Length;i++)if(bank[i]!=predicted[i])return false;
+        foreach(var e in session.journal)bank[e.address]=e.prior;
+        for(int i=0;i<bank.Length;i++)Check(bank[i]==initial[i]);
+        return true;
+    }
+    static void Panel512(string lang,string[] lines,bool partial) {
         var strings=new System.Collections.SortedList();
         foreach(string line in lines) {
             var parts=line.Split('\t');
@@ -43,8 +78,16 @@ public static partial class Auditoria052 {
         Put(dictionary,683,strings);Put(null,681,dictionary);
         Reset();Put(null,1272,-1);Put(null,745,Table510);Put(null,764,28);Put(null,1293,-264);
         mod.ResolveMethod(0x060002ef).Invoke(null,new object[]{8});
-        int[] bank=new int[74000];Put(null,669,bank);
-        for(int k=1;k<=4;k++)Seed510(bank,k,k%2==0,100+k,86-k);
+        int[] bank=new int[81000];Put(null,669,bank);
+        for(int k=1;k<=4;k++) {
+            int root=Root510(k),type=(k+1)%2;
+            Seed510(bank,k,type==1,100+k,86-k);
+            bank[root+204]=75000+k*256;
+            bank[root+(type==1?496:440)]=77000+k*256;
+            for(int f=748;f<=864;f++)if(Expected511(f)>=0 && f!=764)
+                bank[Address512(root,type,f)]=f-740+10*k;
+        }
+        int[] initial=(int[])bank.Clone();
         Console.WriteLine("A0512 ctor="+lang);
         using(var panel=(UserControl)Activator.CreateInstance(M512(1085).DeclaringType,true)) {
             M512(1080).Invoke(panel,new object[]{panel,EventArgs.Empty});
@@ -55,21 +98,42 @@ public static partial class Auditoria052 {
             Check(opts.Items.Count==15);
             for(int i=0;i<15;i++) {
                 Check((string)opts.Items[i]==(string)strings[(i<6?5005+i:5011+i).ToString()]);
-                opts.SetItemChecked(i,i!=14);
+                opts.SetItemChecked(i,false);
             }
             for(int k=2;k<=4;k++)list.Items.Add(new System.Collections.Generic.KeyValuePair<int,string>(k,"T"+k));
-            var session=new Session511{panel=panel,options=opts,players=list,fault=""};
+            var session=new Session511{panel=panel,options=opts,players=list,fault=partial?"false":"",mapped=true,resolve=Address512};
             list.SelectedIndexChanged+=session.Selected;
-            button.PerformClick();
-            Console.WriteLine("A0512 original="+lang+" confirmed="+session.confirmed);
-            Check(session.completed && session.confirmed==3 && list.Items.Count==3);
+            try {button.PerformClick();Check(!partial);}
+            catch(InvalidOperationException) {if(!partial)throw;}
+            Check(list.Items.Count==3);
+            if(partial) {
+                Check(session.blocked && session.confirmed==100 && session.journal.Count==101 && Read(870)==101);
+                try {button.PerformClick();throw new Exception("retry");}
+                catch(InvalidOperationException) {Check(Read(870)==101);}
+                int last=session.journal[100].address;
+                int[] conflict=(int[])bank.Clone();conflict[last]++;
+                Check(!Reconcile512(conflict,initial,session) && conflict[last]==bank[last]+1);
+                Check(Reconcile512(bank,initial,session));
+            } else {
+                Check(session.completed && session.confirmed==300 && Read(870)==300);
+                int[] expected=(int[])initial.Clone();
+                for(int f=748;f<=864;f++)if(Expected511(f)>=0)
+                    for(int k=2;k<=4;k++)expected[Address512(Root510(k),(k+1)%2,f)]=initial[Address512(Root510(1),0,f)];
+                for(int i=0;i<bank.Length;i++)Check(bank[i]==expected[i]);
+                for(int i=0;i<15;i++)opts.SetItemChecked(i,true);
+                button.PerformClick();Check(session.completed && session.confirmed==0 && Read(870)==300);
+            }
+            Console.WriteLine("A0512 original="+lang+" partial="+partial+" attempts="+Read(870));
         }
     }
-    public static void Run0512(byte[] image,byte[] control,string[] lines) {
+    public static void Run0512(byte[] image,byte[] control,string[] lines,string[] rows) {
         SelectImage(control,"13ec28f9e10bd22301e26f03c1eb4f071d354ec7cf4a30281a3b3ab46dae80bf");
         foreach(int rid in new[]{20,423,1144,1145,1146})External512(rid);
         SelectImage(image,"b6361e1fe410f9ec8139d473444ae3c3594dc2a2a0a735d0063544e1f0aeb641");
-        foreach(string lang in new[]{"portugues","english"})Panel512(lang,lines);
+        VerifyMap512(rows);
+        foreach(string lang in new[]{"portugues","english"}) {
+            Panel512(lang,lines,false);Panel512(lang,lines,true);
+        }
         Console.WriteLine("A0512_CLR_X86_OK");
     }
 }
