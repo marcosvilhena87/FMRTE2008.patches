@@ -1,6 +1,8 @@
 # Plano de correções do editor original
 
-**Primeira decisão** — manter PT-P07 isolado e começar por reproduzir A03 na build 52395. Uma seleção inválida pode ser recusada antes de iniciar a clonagem. Se a interface já impedir o caso, registrar a evidência e passar a H03.
+**Prioridade atual** — [Fase 03](fase03.md). A [matriz dos oito P0](../matriz/fase03-p0.csv) rege os próximos ensaios. A ordem histórica de candidatos locais abaixo continua como registro da triagem inicial.
+
+**Primeira decisão histórica** — manter PT-P07 isolado e começar por reproduzir A03 na build 52395. Uma seleção inválida pode ser recusada antes de iniciar a clonagem. Se a interface já impedir o caso, registrar a evidência e passar a H03.
 
 ## Base e escopo
 
@@ -116,4 +118,4 @@ A [auditoria](fase02-12.md) reproduz A01 nos RIDs 1144–1146 e registra as dive
 
 ### Fase 02.13 · Dupla leitura conferida
 
-O [relatório recebido](fase02-13.md) cobre os 100 campos por perfil na mesma sessão. Falta determinar o empréstimo do híbrido por uma via independente antes de considerar qualquer gravação.
+O [relatório recebido](fase02-13.md) cobre os 100 campos por perfil na mesma sessão. A [02.13.1](fase02-13-1.md) resolveu o vínculo do híbrido. A [02.13.6](fase02-13-6.md) confirmou a reversão em memória e a [02.14](fase02-14.md) confirmou a persistência. A [02.15](fase02-15.md) encerrou a investigação experimental com ressalvas.

@@ -2,6 +2,10 @@
 
 Correções pontuais e reversíveis do editor original FMRTE 2008. Cada correção deve identificar o defeito, limitar a alteração às instruções necessárias e demonstrar a restauração byte a byte. O editor e as partidas ficam fora do repositório.
 
+## Fase 03 · Prioridades do editor original
+
+A [revisão dos oito P0](docs/fase03.md) define M01 como primeiro ensaio em réplica. A [matriz de decisões](matriz/fase03-p0.csv) cruza cada achado com o original e os controles da Fase 02. Consulte também as [339 chamadas auditadas](matriz/fase03-chamadas.csv). Nenhuma receita P0 foi liberada.
+
 ## Fase 02 · Encerramento experimental
 
 A [auditoria final](docs/fase02-15.md) confirmou a reversão das nove receitas de laboratório e a persistência do peso de Dorinel na 52395 pelo script externo. **Nenhuma receita de clonagem foi liberada para uso em partida.** O cenário A05 com origem contratada e dois destinos continua aberto. Consulte a [matriz de decisões](matriz/fase02-fechamento.csv) antes de executar os ensaios históricos.
