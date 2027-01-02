@@ -3,7 +3,7 @@ using System.Reflection;
 using System.Runtime.Serialization;
 using System.Windows.Forms;
 
-public static class Auditoria052 {
+public static partial class Auditoria052 {
     static Module mod;
     static bool revised;
     static int completed;
