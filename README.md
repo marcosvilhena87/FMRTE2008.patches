@@ -88,3 +88,7 @@ O [PT-A06-click-lab](docs/fase02-11.md) combina a identificação automática e 
 ### Fase 02.12 · Auditoria do painel original
 
 A [auditoria](docs/fase02-12.md) exercitou o controle original em português e inglês, conferiu os [100 campos](matriz/clone-100.csv) nos dois perfis e reproduziu A01 nos três comandos coletivos. O hospedeiro continua necessário. A gravação em partida permanece bloqueada.
+
+### Fase 02.13 · Leitura da build 52395
+
+A [auditoria histórica e o roteiro de coleta](docs/fase02-13.md) distinguem os controles anteriores da nova sessão pendente. O coletor apenas lê o jogo e gera uma prévia do peso. A gravação permanece bloqueada.

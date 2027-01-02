@@ -1,0 +1,101 @@
+campo,nome,grupo,comuns_316261_3901159,igor_2111614,dorinel_2882,nova_sessao
+748,OffsetFirstName,0,referencia registrada,sem valor no recorte,apenas tipo ou nulidade,pendente
+749,OffsetLastName,0,referencia registrada,sem valor no recorte,apenas tipo ou nulidade,pendente
+750,OffsetCommonName,1,referencia registrada,sem valor no recorte,apenas tipo ou nulidade,pendente
+753,OffsetNationPtr,2,referencia registrada,sem valor no recorte,apenas tipo ou nulidade,pendente
+769,OffsetDiaMesNasc,3,valor em tres casos,sem valor no recorte,ausente,pendente
+770,OffsetAnoNasc,3,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+803,OffsetAdaptability,4,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+804,OffsetAmbition,4,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+805,OffsetLoyalty,4,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+806,OffsetPressure,4,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+807,OffsetProfessional,4,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+808,OffsetSportmanship,4,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+809,OffsetTemperament,4,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+810,OffsetControversy,4,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+811,OffsetGkHandling,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+812,OffsetGkAerialAbility,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+813,OffsetGkCmdOfArea,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+814,OffsetGkCommunication,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+815,OffsetGkKicking,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+816,OffsetGkThrowing,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+817,OffsetGkEccentricity,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+818,OffsetGkRushingOut,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+819,OffsetGkTendencyToPunch,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+820,OffsetGkReflexes,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+821,OffsetGkOneOnOnes,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+822,OffsetCrossing,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+823,OffsetDribling,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+824,OffsetFinishing,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+825,OffsetHeading,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+826,OffsetLongShots,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+827,OffsetMarking,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+828,OffsetOffTheBall,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+829,OffsetPassing,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+830,OffsetPenalty,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+831,OffsetTackling,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+832,OffsetCreativity,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+833,OffsetAnticipation,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+834,OffsetDecision,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+835,OffsetPositioning,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+836,OffsetFirstTouch,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+837,OffsetTechnique,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+838,OffsetLeftFoot,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+839,OffsetRightFoot,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+840,OffsetFlair,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+841,OffsetCorner,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+842,OffsetTeamWork,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+843,OffsetWorkRate,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+844,OffsetLongThrows,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+845,OffsetAcceleration,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+846,OffsetSetPieces,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+847,OffsetStrength,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+848,OffsetStamia,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+849,OffsetPace,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+850,OffsetJumping,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+851,OffsetInfluence,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+852,OffsetDirtiness,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+853,OffsetBalance,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+854,OffsetBravery,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+855,OffsetConsistency,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+856,OffsetAggression,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+857,OffsetAgility,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+858,OffsetImpMatch,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+860,OffsetVersatility,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+861,OffsetNaturalFitness,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+862,OffsetDetermination,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+863,OffsetComposure,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+864,OffsetConcentration,5,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+778,OffsetsPosGK,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+779,OffsetsPosSweeper,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+780,OffsetsPosDefender,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+781,OffsetsPosDefMid,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+782,OffsetsPosMidfielder,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+783,OffsetsPosAtcMid,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+784,OffsetsPosAtacker,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+785,OffsetsPosWingBack,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+786,OffsetsPosFreeRole,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+787,OffsetsPosRightSide,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+788,OffsetsPosLeftSide,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+789,OffsetsPosCenterSide,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+790,OffsetsNewPosLeftDefender,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+791,OffsetsNewPosCenterDefender,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+792,OffsetsNewPosRightDefender,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+793,OffsetsNewPosDefCM,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+794,OffsetsNewPosMidLeft,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+795,OffsetsNewPosMidCenter,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+796,OffsetsNewPosMidRight,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+797,OffsetsNewPosAtcMidLeft,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+798,OffsetsNewPosAtcMidCenter,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+799,OffsetsNewPosAtcMidRight,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+800,OffsetsNewPosAtcCenter,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+801,OffsetsNewPosWingBL,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+802,OffsetsNewPosWingBR,6,valor em tres casos,sem valor no recorte,valor em tres registros,pendente
+766,OffsetValue,7,valor em tres casos,sem valor no recorte,ausente,pendente
+767,OffsetAskValue,8,valor em tres casos,sem valor no recorte,ausente,pendente
+771,OffsetIntCaps,9,valor em tres casos,sem valor no recorte,ausente,pendente
+772,OffsetIntGoals,10,valor em tres casos,sem valor no recorte,ausente,pendente
+773,OffsetSubCaps,11,valor em tres casos,sem valor no recorte,ausente,pendente
+774,OffsetSubGoals,12,valor em tres casos,sem valor no recorte,ausente,pendente
+765,OffsetAltura,13,valor em tres casos,sem valor no recorte,ausente,pendente
+764,OffsetPeso,14,valor em tres casos,peso registrado,valor em tres registros,pendente

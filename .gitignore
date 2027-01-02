@@ -4,3 +4,5 @@
 *.dll
 __pycache__/
 *.pyc
+
+A06-0213*.json

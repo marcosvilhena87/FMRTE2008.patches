@@ -25,3 +25,8 @@ caso,escopo,entrada,criterio,estado
 23,estrutura,Mapa de 100 campos,Conferir largura e deslocamentos para ambos os perfis,conferido em CIL e CLR com ressalvas P02 e P07
 24,réplica,Controle dos cinco chamadores,Executar métodos originais com serviços isolados,A01 reproduzido nos três comandos coletivos
 25,réplica,Interrupção após 100 confirmações,Bloquear repetição e recusar recuperação com conflito,aprovado no banco privado
+26,histórico,Controles 316261 e 3901159,Reprocessar 100 campos nos três casos,100 por ficha e 96 escalares comparáveis
+27,histórico,Jogador-técnico 2882,Separar valores recuperados de referências e ausências,88 valores e 4 estados de identidade
+28,leitura,Nova sessão 52395,Dupla leitura integral do par 2111614 e 2882 e validação das raízes,pendente
+29,leitura,Empréstimo do híbrido,Determinar vínculo por caminho independente,pendente
+30,prévia,Somente peso,Calcular a diferença sem enviar dados,validado em bancada e pendente em partida

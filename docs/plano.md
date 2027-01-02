@@ -113,3 +113,7 @@ A [v13](fase02-11.md) executa a política seletiva no hospedeiro durante o event
 ### Fase 02.12 · Painel e cinco chamadores
 
 A [auditoria](fase02-12.md) reproduz A01 nos RIDs 1144–1146 e registra as divergências P02 e P07. Manter os três comandos fora da alteração de clonagem. Antes de escrever em partida, validar em leitura as raízes indiretas e os destinos, integrar a entrega sem o adaptador temporário e comprovar recuperação em condições reais.
+
+### Fase 02.13 · Homologação dinâmica pendente
+
+A [revisão histórica](fase02-13.md) cobre os controles comuns e parte do híbrido. Obter duas leituras estáveis do par 2111614/2882 na mesma sessão. O vínculo de empréstimo do híbrido ainda exige confirmação independente.
