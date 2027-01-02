@@ -34,6 +34,7 @@ try {
     $code = (Get-Content -Raw (Join-Path $PSScriptRoot 'a052_x86.cs')) + [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a054_x86.cs'))
     $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a055_x86.cs'))
     $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a056_x86.cs'))
+    $code += [Environment]::NewLine + (Get-Content -Raw (Join-Path $PSScriptRoot 'a057_x86.cs'))
     Add-Type -TypeDefinition $code -ReferencedAssemblies System.Windows.Forms,System.Drawing,System
     [Auditoria052]::Run($bytes,$false)
     $lab7 = Join-Path $dir 'v7.lab'
@@ -62,6 +63,15 @@ try {
     python -c "from pathlib import Path;import sys;from tools.a056_lab import replica;Path(sys.argv[2]).write_bytes(replica(Path(sys.argv[1]).read_bytes()))" $Original $fixture
     if ($LASTEXITCODE) {throw 'Replica 056'}
     [Auditoria052]::Run056([IO.File]::ReadAllBytes($pilot8),[IO.File]::ReadAllBytes($fixture))
+    $pilot9 = Join-Path $dir 'v9.lab'
+    python -m tools.patches aplicar $Original patches/PT-A05.5-lab.json $pilot9
+    if ($LASTEXITCODE) {throw 'Piloto 057'}
+    python -c "from pathlib import Path;import sys;from tools.a057_lab import replica;Path(sys.argv[2]).write_bytes(replica(Path(sys.argv[1]).read_bytes()))" $Original $fixture
+    if ($LASTEXITCODE) {throw 'Replica 057'}
+    $values = Join-Path $dir 'values.lab'
+    python -c "from pathlib import Path;import sys;from tools.a057_lab import replica;Path(sys.argv[2]).write_bytes(replica(Path(sys.argv[1]).read_bytes(),True))" $Original $values
+    if ($LASTEXITCODE) {throw 'Valores 057'}
+    [Auditoria052]::Run057([IO.File]::ReadAllBytes($pilot9),[IO.File]::ReadAllBytes($fixture),[IO.File]::ReadAllBytes($values))
 } finally {
     Pop-Location
     Remove-Item -LiteralPath $dir -Recurse -Force

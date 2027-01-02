@@ -41,6 +41,9 @@ public static partial class Auditoria052 {
         SelectImage(pilot,"254a743d7d50a6237abec1b858af07a366e3d9f7145aa4f1d7d3df1af171cd67");
         Console.WriteLine("JIT_OK RID1085 v8");
         SelectImage(lab,"01cb4366ebf144c979e1ed92bb8ac28451f636378de37720223ad5935561a34d");
+        Cases56();
+    }
+    static void Cases56() {
         mod.ResolveMethod(0x060002ef).Invoke(null,new object[]{64});
         Put(null,764,100);Put(null,868,32);Put(null,869,20);
         object panel=Blank(mod.ResolveMethod(0x0600043d).DeclaringType);
